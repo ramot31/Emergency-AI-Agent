@@ -1,0 +1,7 @@
+# Installation complète (testée avec Python 3.12.10 sous Windows)
+-r ml/requirements-ml.txt
+# Deep Learning (Membre 4). Version CPU seule, plus légère :
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+# Uniquement pour reconstruire le diaporama (installe aussi Pillow, utilisé pour les captures)
+python-pptx==1.0.2
