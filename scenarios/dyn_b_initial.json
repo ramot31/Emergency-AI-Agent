@@ -1,0 +1,13 @@
+{
+  "doctors": [{"id": "D1", "specialty": "Cardiology"}, {"id": "D2", "specialty": "General"}],
+  "nurses": [{"id": "N1"}],
+  "beds": [{"id": "E1", "type": "Emergency"}, {"id": "E2", "type": "Emergency"}, {"id": "ICU1", "type": "ICU"}],
+  "rooms": [{"id": "R1"}],
+  "patients": [
+    {"id": "P1", "age": 72, "heart_rate": 105, "systolic_bp": 110, "spo2": 95, "temperature": 37.6, "resp_rate": 18,
+     "symptoms": ["ChestPain", "ShortnessOfBreath"],
+     "history": [{"hr": 95, "bp": 122, "spo2": 97}, {"hr": 99, "bp": 117, "spo2": 96}, {"hr": 105, "bp": 110, "spo2": 95}]},
+    {"id": "P2", "age": 45, "heart_rate": 88, "systolic_bp": 120, "spo2": 97, "temperature": 38.4, "symptoms": ["Fever"]},
+    {"id": "P3", "age": 30, "heart_rate": 80, "systolic_bp": 118, "spo2": 98, "temperature": 36.8, "symptoms": ["AbdominalPain"]}
+  ]
+}
