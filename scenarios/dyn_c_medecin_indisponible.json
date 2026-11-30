@@ -1,0 +1,17 @@
+{
+  "id": "c",
+  "titre": "(c) Un médecin devient indisponible, puis revient",
+  "initial": "scenarios/scenario_complet.json",
+  "phases": [
+    {
+      "titre": "Le cardiologue D1 devient indisponible en plein plan",
+      "executer": 3,
+      "evenements": [{"type": "doctor_unavailable", "id": "D1"}]
+    },
+    {
+      "titre": "Le cardiologue D1 redevient disponible",
+      "executer": null,
+      "evenements": [{"type": "resource_available", "id": "D1"}]
+    }
+  ]
+}

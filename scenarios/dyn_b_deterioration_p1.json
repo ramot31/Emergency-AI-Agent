@@ -1,0 +1,21 @@
+{
+  "id": "b",
+  "titre": "(b) Les mesures de P1 se détériorent : le DL recalcule le risque et les besoins changent",
+  "initial": "scenarios/dyn_b_initial.json",
+  "phases": [
+    {
+      "titre": "Mesure t2 du sujet (le plan initial est terminé)",
+      "executer": null,
+      "evenements": [{"type": "new_measurement", "patient": "P1", "hr": 112, "bp": 105, "spo2": 93}]
+    },
+    {
+      "titre": "Mesures t3, t4 et t5 du sujet : détérioration rapide",
+      "executer": null,
+      "evenements": [
+        {"type": "new_measurement", "patient": "P1", "hr": 118, "bp": 98, "spo2": 91},
+        {"type": "new_measurement", "patient": "P1", "hr": 125, "bp": 90, "spo2": 89},
+        {"type": "new_measurement", "patient": "P1", "hr": 132, "bp": 84, "spo2": 87}
+      ]
+    }
+  ]
+}

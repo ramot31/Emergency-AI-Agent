@@ -5,3 +5,21 @@ Tests : `python -m pytest -q`  (ou `python test_env.py`)
 Saisie d'un patient : `python cli_saisie.py`
 Fichiers : environment.py (état), facts.py (faits), interface.py (JSON/événements), agent.py (orchestrateur),
 stubs.py (modules factices à remplacer par les vrais modules des Membres 2 à 6).
+
+
+## Planification et dynamique (Blocs 5 et 6, Membre 6)
+**Simulation pédagogique : aucun diagnostic ni usage médical réel.**
+
+Installation (PowerShell) :
+`python -m venv .venv` puis `.\.venv\Scripts\Activate.ps1` puis `pip install -r requirements.txt`
+
+Démo finale : `python demo_final.py` (quatre scénarios), `python demo_final.py -s complet --pause`
+(soutenance, avec chronomètre), `-s a`, `-s b` ou `-s c` pour un scénario dynamique.
+Journaux : `--journaux docs/demo/journaux`.
+
+Fichiers : `planning/actions.py` (préconditions et effets), `planning/planner.py`,
+`planning/plan_validator.py`, `planning/replanning.py` (agent dynamique),
+`planning/scenarios.py`, `scenarios/dyn_*.json`.
+Utilisation dans l'orchestrateur : `Agent(state, planner=planning.make_plan)`.
+Documents : `docs/rapport_bloc5.md`, `docs/rapport_bloc6.md`, `docs/demo/` (script, diaporama,
+captures, journaux).
