@@ -41,7 +41,18 @@ La KB sépare les **faits de base** (`base_facts`, étiquetés par source : `env
 - **Risque modéré (`ModerateRisk`)** : `R13` (`Patient ∧ Fever`).
 - **Prise en charge & ressources** : `R14` (`HighRisk -> RequiresUrgentEvaluation`), `R15` (`CriticalRisk -> RequiresICU`), `R16` (`CriticalRisk -> MonitoringRequired`), `R22`/`R23` (`RequiresEmergencyBed`), `R24` (`PatientWaiting -> RequiresExamRoom`).
 - **Spécialistes requis** : `R17` (`Cardiology`), `R18` (`Pulmonology`), `R19`/`R20` (`General`), `R21` (`Neurology`).
-- **Priorités** : `R25`–`R28` (`Priority(x, 1..4)`).
+- **Priorités** : `R25`–`R28` (`Priority(x, 1..4)`). Chaque patient reçoit **une seule** priorité :
+  `R26`–`R28` portent des prémisses négatives (`HighRisk(x) ∧ ¬CriticalRisk(x) → Priority(x,2)`,
+  `ModerateRisk(x) ∧ ¬HighRisk(x) ∧ ¬CriticalRisk(x) → Priority(x,3)`,
+  `Patient(x) ∧ ¬ModerateRisk(x) ∧ ¬HighRisk(x) ∧ ¬CriticalRisk(x) → Priority(x,4)`).
+
+**Négation par l'échec stratifiée.** Une prémisse `¬Q(x)` est vraie si `Q(x)` n'est pas
+dérivable. Pour rester correct, le chaînage avant procède en deux strates : (1) toutes les
+règles positives jusqu'au point fixe ; (2) les règles à prémisses négatives, évaluées sur ce
+point fixe. La stratification est valide car `Priority` n'est prémisse d'aucune règle. Les
+conclusions de la strate 2 sont recalculées à chaque appel, car un fait nouveau peut les
+rendre fausses (raisonnement non monotone). Le chaînage arrière traite `¬Q` en vérifiant que
+`Q` n'est pas prouvable.
 
 ---
 
@@ -104,6 +115,6 @@ Les 5 traces commentées générées automatiquement par le moteur sont disponib
 
 1. **Rigidité des seuils et effet de frontière** : un patient avec SpO2 = 92 % vs 91 % bascule de `Normal` à `LowOxygen` de manière binaire (d'où la complémentarité indispensable avec le ML/DL).
 2. **Incomplétude des règles expertes** : les règles de Horn ne peuvent pas énumérer toutes les combinaisons cliniques atypiques ni les tendances temporelles subtiles.
-3. **Absence de négation par l'échec générale en FNC pure** : les règles positives peuvent dériver plusieurs niveaux de priorité (`Priority(P1,1)` et `Priority(P1,4)`), résolus ensuite par sélection du minimum dans `export_requirements`.
+3. **Négation par l'échec hors de la résolution** : la négation par l'échec (règles `R26`–`R28`) n'est pas monotone et n'a pas d'équivalent en FNC classique. La résolution par réfutation n'utilise donc pas ces règles : elle peut prouver `Priority(P1,1)` (`R25`, clause de Horn) mais pas `Priority(P3,4)`, qui reste établie par le chaînage avant ou arrière.
 4. **Complexité de la résolution du premier ordre** : sur une base volumineuse, la résolution est semi-décidable et requiert des stratégies de contrôle (*Set of Support*, préférence unitaire, bornes d'étapes/profondeur).
 5. **Périmètre pédagogique** : les règles sont simplifiées et destinées uniquement à la démonstration de coopération multi-modules d'IA.

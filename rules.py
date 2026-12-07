@@ -35,22 +35,35 @@ class Guard:
 
 @dataclass(frozen=True)
 class Rule:
-    """Règle logique sous forme de clause de Horn : P1 ∧ ... ∧ Pn [∧ Guards] -> Conclusion."""
+    """Règle logique : P1 ∧ ... ∧ Pn [∧ ¬N1 ∧ ... ∧ ¬Nk] [∧ Guards] -> Conclusion.
+
+    `absent` contient des prémisses négatives évaluées par négation par l'échec
+    stratifiée : la règle ne s'applique que si aucun fait ne s'unifie avec Ni une fois
+    le point fixe des règles positives atteint (voir `inference.forward_chain`).
+    """
 
     rule_id: str
     premises: tuple[tuple[Any, ...], ...]
     conclusion: tuple[Any, ...]
     guards: tuple[Guard, ...] = ()
     description: str = ""
+    absent: tuple[tuple[Any, ...], ...] = ()
 
     @property
     def is_pure_horn(self) -> bool:
-        """Retourne True si la règle ne contient pas de garde procédurale (compatible FNC directe)."""
-        return len(self.guards) == 0
+        """Retourne True si la règle est une clause de Horn sans garde ni négation (compatible FNC directe)."""
+        return len(self.guards) == 0 and len(self.absent) == 0
+
+    @property
+    def uses_negation(self) -> bool:
+        """Vrai si la règle comporte des prémisses négatives (négation par l'échec)."""
+        return len(self.absent) > 0
 
     def format_rule(self) -> str:
-        """Représentation lisible `P1 ^ P2 -> Conclusion`."""
+        """Représentation lisible `P1 ^ P2 ^ ¬N -> Conclusion`."""
         prem = " ^ ".join(format_term(p) for p in self.premises)
+        if self.absent:
+            prem += " ^ " + " ^ ".join(f"¬{format_term(n)}" for n in self.absent)
         if self.guards:
             prem += " ^ " + " ^ ".join(f"[{g.label}]" for g in self.guards)
         return f"[{self.rule_id}] {prem} -> {format_term(self.conclusion)}"
@@ -241,6 +254,8 @@ def build_default_rules() -> list[Rule]:
             description="Patient en attente -> salle d'examen requise",
         ),
         # --- 8. Priorités (1 = plus critique, 4 = standard) ---
+        # Une seule priorité par patient : chaque niveau exclut les niveaux plus graves
+        # (négation par l'échec, évaluée après le point fixe des règles positives).
         Rule(
             "R25",
             (("CriticalRisk", X),),
@@ -251,19 +266,22 @@ def build_default_rules() -> list[Rule]:
             "R26",
             (("HighRisk", X),),
             ("Priority", X, 2),
-            description="Risque élevé -> priorité 2",
+            description="Risque élevé, non critique -> priorité 2",
+            absent=(("CriticalRisk", X),),
         ),
         Rule(
             "R27",
             (("ModerateRisk", X),),
             ("Priority", X, 3),
-            description="Risque modéré -> priorité 3",
+            description="Risque modéré, ni élevé ni critique -> priorité 3",
+            absent=(("HighRisk", X), ("CriticalRisk", X)),
         ),
         Rule(
             "R28",
             (("Patient", X),),
             ("Priority", X, 4),
-            description="Patient standard -> priorité de base 4",
+            description="Aucun risque dérivé -> priorité standard 4",
+            absent=(("ModerateRisk", X), ("HighRisk", X), ("CriticalRisk", X)),
         ),
     ]
 

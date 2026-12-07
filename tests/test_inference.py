@@ -64,3 +64,37 @@ def test_backward_chaining_query():
     # P3 ne requiert pas l'USI
     proved_p3, _ = backward_chain(("RequiresICU", "P3"), facts)
     assert proved_p3 is False
+
+
+# ------------------------------------------------------------------ priorités (négation par l'échec)
+def _priorities(facts, pid):
+    return sorted(f[2] for f in facts if f[0] == "Priority" and f[1] == pid)
+
+
+def test_une_seule_priorite_par_patient():
+    state = load_scenario("scenarios/scenario_complet.json")
+    kb = KnowledgeBase()
+    kb.load_state_facts(state_to_facts(state))
+    kb.recompute()
+    assert _priorities(kb.facts, "P1") == [1]      # critique
+    assert _priorities(kb.facts, "P2") == [3]      # fièvre -> risque modéré
+    assert _priorities(kb.facts, "P3") == [4]      # aucun risque dérivé
+
+
+def test_priorite_recalculee_quand_un_risque_apparait():
+    kb = KnowledgeBase()
+    kb.assert_facts([("Patient", "P"), ("PatientWaiting", "P")])
+    forward_chain(kb)
+    assert _priorities(kb.facts, "P") == [4]
+    kb.assert_fact(("Fever", "P"))
+    _, trace = forward_chain(kb)                   # sans remise à zéro de la KB
+    assert _priorities(kb.facts, "P") == [3]
+    assert any("[R27]" in line and "négation par l'échec" in line for line in trace)
+
+
+def test_chainage_arriere_avec_negation():
+    facts = [("Patient", "P3"), ("Patient", "P1"), ("CriticalRisk", "P1")]
+    ok, proofs = backward_chain(("Priority", "P3", 4), facts)
+    assert ok and any("¬CriticalRisk(P3)" in line for line in proofs[0][1])
+    ok, _ = backward_chain(("Priority", "P1", 4), facts)
+    assert not ok

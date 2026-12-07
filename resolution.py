@@ -325,7 +325,9 @@ def ground_guarded_rules(facts: Iterable[tuple[Any, ...]], rules: Iterable[Rule]
     fact_list = list(facts)
     clauses: list[Clause] = []
     for rule in rules:
-        if rule.is_pure_horn:
+        if rule.is_pure_horn or rule.uses_negation:
+            # La négation par l'échec n'est pas monotone : elle n'a pas d'équivalent
+            # en FNC classique et n'est donc pas utilisée par la résolution.
             continue
         # Règles à 1 prémisse avec garde arithmétique (Age, RespiratoryRate, OxygenSaturation)
         if len(rule.premises) == 1:

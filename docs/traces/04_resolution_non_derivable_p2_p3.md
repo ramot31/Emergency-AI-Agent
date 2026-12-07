@@ -83,20 +83,17 @@
 - `C73` : `¬ModerateRisk(x_1) ∨ RequiresEmergencyBed(x_1)` *(R23)*
 - `C74` : `¬PatientWaiting(x_1) ∨ RequiresExamRoom(x_1)` *(R24)*
 - `C75` : `¬CriticalRisk(x_1) ∨ Priority(x_1,1)` *(R25)*
-- `C76` : `¬HighRisk(x_1) ∨ Priority(x_1,2)` *(R26)*
-- `C77` : `¬ModerateRisk(x_1) ∨ Priority(x_1,3)` *(R27)*
-- `C78` : `¬Patient(x_1) ∨ Priority(x_1,4)` *(R28)*
-- `C79` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
-- `C80` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
-- `C81` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
-- `C82` : `¬RequiresICU(P2)` *(négation de la requête — SoS)*
+- `C76` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
+- `C77` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
+- `C78` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
+- `C79` : `¬RequiresICU(P2)` *(négation de la requête — SoS)*
 
 ## Trace d'exploration (aucune réfutation)
 
-1. `Étape 1 [C83] : C82 + C65 sur (¬RequiresICU(P2) , RequiresICU(x_1_b65)) unif={x_1_b65/P2} => ¬CriticalRisk(P2)`
-1. `Étape 2 [C84] : C83 + C59 sur (¬CriticalRisk(P2) , CriticalRisk(x_1_b140)) unif={x_1_b140/P2} => ¬LowBloodPressure(P2) ∨ ¬SevereHypoxia(P2)`
-1. `Étape 3 [C85] : C83 + C60 sur (¬CriticalRisk(P2) , CriticalRisk(x_1_b141)) unif={x_1_b141/P2} => ¬HasSymptom(P2,ChestPain) ∨ ¬LowOxygen(P2) ∨ ¬Elderly(P2)`
-1. `Étape 4 [C86] : C83 + C61 sur (¬CriticalRisk(P2) , CriticalRisk(x_1_b142)) unif={x_1_b142/P2} => ¬HasSymptom(P2,Confusion) ∨ ¬LowBloodPressure(P2)`
+1. `Étape 1 [C80] : C79 + C65 sur (¬RequiresICU(P2) , RequiresICU(x_1_b65)) unif={x_1_b65/P2} => ¬CriticalRisk(P2)`
+1. `Étape 2 [C81] : C80 + C59 sur (¬CriticalRisk(P2) , CriticalRisk(x_1_b137)) unif={x_1_b137/P2} => ¬LowBloodPressure(P2) ∨ ¬SevereHypoxia(P2)`
+1. `Étape 3 [C82] : C80 + C60 sur (¬CriticalRisk(P2) , CriticalRisk(x_1_b138)) unif={x_1_b138/P2} => ¬HasSymptom(P2,ChestPain) ∨ ¬LowOxygen(P2) ∨ ¬Elderly(P2)`
+1. `Étape 4 [C83] : C80 + C61 sur (¬CriticalRisk(P2) , CriticalRisk(x_1_b139)) unif={x_1_b139/P2} => ¬HasSymptom(P2,Confusion) ∨ ¬LowBloodPressure(P2)`
 
 ---
 
@@ -185,20 +182,17 @@
 - `C73` : `¬ModerateRisk(x_1) ∨ RequiresEmergencyBed(x_1)` *(R23)*
 - `C74` : `¬PatientWaiting(x_1) ∨ RequiresExamRoom(x_1)` *(R24)*
 - `C75` : `¬CriticalRisk(x_1) ∨ Priority(x_1,1)` *(R25)*
-- `C76` : `¬HighRisk(x_1) ∨ Priority(x_1,2)` *(R26)*
-- `C77` : `¬ModerateRisk(x_1) ∨ Priority(x_1,3)` *(R27)*
-- `C78` : `¬Patient(x_1) ∨ Priority(x_1,4)` *(R28)*
-- `C79` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
-- `C80` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
-- `C81` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
-- `C82` : `¬RequiresICU(P3)` *(négation de la requête — SoS)*
+- `C76` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
+- `C77` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
+- `C78` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
+- `C79` : `¬RequiresICU(P3)` *(négation de la requête — SoS)*
 
 ## Trace d'exploration (aucune réfutation)
 
-1. `Étape 1 [C83] : C82 + C65 sur (¬RequiresICU(P3) , RequiresICU(x_1_b65)) unif={x_1_b65/P3} => ¬CriticalRisk(P3)`
-1. `Étape 2 [C84] : C83 + C59 sur (¬CriticalRisk(P3) , CriticalRisk(x_1_b140)) unif={x_1_b140/P3} => ¬LowBloodPressure(P3) ∨ ¬SevereHypoxia(P3)`
-1. `Étape 3 [C85] : C83 + C60 sur (¬CriticalRisk(P3) , CriticalRisk(x_1_b141)) unif={x_1_b141/P3} => ¬HasSymptom(P3,ChestPain) ∨ ¬LowOxygen(P3) ∨ ¬Elderly(P3)`
-1. `Étape 4 [C86] : C83 + C61 sur (¬CriticalRisk(P3) , CriticalRisk(x_1_b142)) unif={x_1_b142/P3} => ¬HasSymptom(P3,Confusion) ∨ ¬LowBloodPressure(P3)`
+1. `Étape 1 [C80] : C79 + C65 sur (¬RequiresICU(P3) , RequiresICU(x_1_b65)) unif={x_1_b65/P3} => ¬CriticalRisk(P3)`
+1. `Étape 2 [C81] : C80 + C59 sur (¬CriticalRisk(P3) , CriticalRisk(x_1_b137)) unif={x_1_b137/P3} => ¬LowBloodPressure(P3) ∨ ¬SevereHypoxia(P3)`
+1. `Étape 3 [C82] : C80 + C60 sur (¬CriticalRisk(P3) , CriticalRisk(x_1_b138)) unif={x_1_b138/P3} => ¬HasSymptom(P3,ChestPain) ∨ ¬LowOxygen(P3) ∨ ¬Elderly(P3)`
+1. `Étape 4 [C83] : C80 + C61 sur (¬CriticalRisk(P3) , CriticalRisk(x_1_b139)) unif={x_1_b139/P3} => ¬HasSymptom(P3,Confusion) ∨ ¬LowBloodPressure(P3)`
 
 ## Commentaire pédagogique
 

@@ -83,20 +83,17 @@
 - `C73` : `¬ModerateRisk(x_1) ∨ RequiresEmergencyBed(x_1)` *(R23)*
 - `C74` : `¬PatientWaiting(x_1) ∨ RequiresExamRoom(x_1)` *(R24)*
 - `C75` : `¬CriticalRisk(x_1) ∨ Priority(x_1,1)` *(R25)*
-- `C76` : `¬HighRisk(x_1) ∨ Priority(x_1,2)` *(R26)*
-- `C77` : `¬ModerateRisk(x_1) ∨ Priority(x_1,3)` *(R27)*
-- `C78` : `¬Patient(x_1) ∨ Priority(x_1,4)` *(R28)*
-- `C79` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
-- `C80` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
-- `C81` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
-- `C82` : `¬RequiresSpecialist(P1,Cardiology)` *(négation de la requête — SoS)*
+- `C76` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
+- `C77` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
+- `C78` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
+- `C79` : `¬RequiresSpecialist(P1,Cardiology)` *(négation de la requête — SoS)*
 
 ## Chemin de réfutation jusqu'à `□`
 
-1. `Étape 1 [C83] : C82 + C67 sur (¬RequiresSpecialist(P1,Cardiology) , RequiresSpecialist(x_1_b67,Cardiology)) unif={x_1_b67/P1} => ¬HighRisk(P1) ∨ ¬HasSymptom(P1,ChestPain)`
-1. `Étape 3 [C85] : C83 + C54 sur (¬HighRisk(P1) , HighRisk(x_1_b135)) unif={x_1_b135/P1} => ¬HasSymptom(P1,ChestPain) ∨ ¬LowBloodPressure(P1)`
-1. `Étape 16 [C98] : C85 + C19 sur (¬HasSymptom(P1,ChestPain) , HasSymptom(P1,ChestPain)) unif={} => ¬LowBloodPressure(P1)`
-1. `Étape 18 [C100] : C98 + C26 sur (¬LowBloodPressure(P1) , LowBloodPressure(P1)) unif={} => □`
+1. `Étape 1 [C80] : C79 + C67 sur (¬RequiresSpecialist(P1,Cardiology) , RequiresSpecialist(x_1_b67,Cardiology)) unif={x_1_b67/P1} => ¬HighRisk(P1) ∨ ¬HasSymptom(P1,ChestPain)`
+1. `Étape 3 [C82] : C80 + C54 sur (¬HighRisk(P1) , HighRisk(x_1_b132)) unif={x_1_b132/P1} => ¬HasSymptom(P1,ChestPain) ∨ ¬LowBloodPressure(P1)`
+1. `Étape 16 [C95] : C82 + C19 sur (¬HasSymptom(P1,ChestPain) , HasSymptom(P1,ChestPain)) unif={} => ¬LowBloodPressure(P1)`
+1. `Étape 18 [C97] : C95 + C26 sur (¬LowBloodPressure(P1) , LowBloodPressure(P1)) unif={} => □`
 
 ## Commentaire pédagogique
 

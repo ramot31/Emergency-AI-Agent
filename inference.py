@@ -72,15 +72,23 @@ def forward_chain(
     Chaque conclusion dérivée conserve sa justification (règle, prémisses concrètes,
     substitution) pour l'explicabilité et le maintien de cohérence.
 
+    Deux strates :
+    1. règles positives jusqu'au point fixe ;
+    2. règles avec négation par l'échec (`Rule.absent`), évaluées sur ce point fixe.
+       Leurs conclusions (ex. `Priority`) ne sont prémisses d'aucune règle, ce qui
+       garantit la stratification ; elles sont recalculées à chaque appel.
+
     Retourne `(faits_derives, trace_lisible)`.
     """
     trace: list[str] = []
+    positive_rules = [r for r in kb.rules if not r.uses_negation]
+    negative_rules = [r for r in kb.rules if r.uses_negation]
     for it in range(1, max_iterations + 1):
         snapshot = kb.all_facts_sorted()
         new_in_iter: list[str] = []
         added_new_fact = False
 
-        for rule in kb.rules:
+        for rule in positive_rules:
             matches = _match_premises(rule.premises, snapshot, rule.guards)
             for subst, used_premises in matches:
                 concl = apply_subst(rule.conclusion, subst)
@@ -102,8 +110,60 @@ def forward_chain(
         if not added_new_fact:
             break
 
+    trace.extend(_apply_negation_stratum(kb, negative_rules, include_iteration_headers))
     kb.trace_log.extend(trace)
     return set(kb.derived_facts.keys()), trace
+
+
+def _is_absent(pattern: tuple[Any, ...], subst: Substitution,
+               known_facts: list[tuple[Any, ...]]) -> bool:
+    """Négation par l'échec : vrai si aucun fait connu ne s'unifie avec `pattern`."""
+    inst = apply_subst(pattern, subst)
+    return not any(
+        len(f) == len(inst) and f[0] == inst[0] and unify(inst, f) is not None
+        for f in known_facts
+    )
+
+
+def _apply_negation_stratum(
+    kb: KnowledgeBase,
+    rules: list[Rule],
+    include_iteration_headers: bool = False,
+) -> list[str]:
+    """Strate 2 : applique les règles à prémisses négatives sur le point fixe positif.
+
+    Les conclusions obtenues lors d'un appel précédent sont d'abord retirées : la
+    négation n'étant pas monotone, un fait ajouté depuis peut les avoir rendues fausses.
+    """
+    if not rules:
+        return []
+    ids = {r.rule_id for r in rules}
+    for fact in list(kb.derived_facts):
+        justs = [j for j in kb.derived_facts[fact] if j.rule_id not in ids]
+        if justs:
+            kb.derived_facts[fact] = justs
+        else:
+            del kb.derived_facts[fact]
+
+    snapshot = kb.all_facts_sorted()
+    lines: list[str] = []
+    for rule in rules:
+        for subst, used_premises in _match_premises(rule.premises, snapshot, rule.guards):
+            if not all(_is_absent(n, subst, snapshot) for n in rule.absent):
+                continue
+            concl = apply_subst(rule.conclusion, subst)
+            negs = " ^ ".join(f"¬{format_term(apply_subst(n, subst))}" for n in rule.absent)
+            just = Justification(
+                rule_id=rule.rule_id,
+                premises=used_premises,
+                substitution_str=format_subst(subst),
+                note=f"{negs} : négation par l'échec",
+            )
+            if kb.add_derived_fact(concl, just):
+                lines.append(just.format_line(concl))
+    if lines and include_iteration_headers:
+        lines.insert(0, f"--- Strate 2 : négation par l'échec ({len(lines)} nouveaux faits) ---")
+    return lines
 
 
 def backward_chain(
@@ -167,7 +227,19 @@ def backward_chain(
             for final_sub, prem_trace in partial_proofs:
                 # Vérifier les éventuelles gardes sur la règle renommée
                 mapped_sub = {v: apply_subst(apply_subst(v, mapping), final_sub) for v in mapping}
-                if all(g.holds(mapped_sub) for g in rule.guards):
+                if not all(g.holds(mapped_sub) for g in rule.guards):
+                    continue
+                # Négation par l'échec : chaque prémisse négative doit être non prouvable
+                neg_trace: list[str] = []
+                naf_ok = True
+                for neg in rule.absent:
+                    neg_inst = apply_subst(apply_subst(neg, mapping), final_sub)
+                    if _prove(neg_inst, {}, depth + 1, next_visited):
+                        naf_ok = False
+                        break
+                    neg_trace.append(f"¬{format_term(neg_inst)} (non prouvable : négation par l'échec)")
+                if naf_ok:
+                    prem_trace = prem_trace + neg_trace
                     concl_inst = apply_subst(resolved_goal, final_sub)
                     step_line = f"[{rule.rule_id}] => {format_term(concl_inst)}"
                     results.append((final_sub, prem_trace + [step_line]))

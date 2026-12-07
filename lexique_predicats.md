@@ -51,7 +51,7 @@
 | `RequiresEmergencyBed(p)` | 1 | Lit d'urgence standard (`Emergency`) requis | dérivé (Membre 2) | `("RequiresEmergencyBed", "P2")` |
 | `RequiresExamRoom(p)` | 1 | Salle d'examen simple requise | dérivé (Membre 2) | `("RequiresExamRoom", "P3")` |
 | `RequiresSpecialist(p,s)` | 2 | Spécialité médicale requise (`Cardiology`, `Pulmonology`, `General`, `InfectiousDisease`, `Gastroenterology`, `Neurology`) | dérivé (Membre 2) | `("RequiresSpecialist", "P1", "Cardiology")` |
-| `Priority(p,niveau)` | 2 | Niveau de priorité dérivé : `1` (Critique/Imméd.), `2` (Élevé/Urgent), `3` (Modéré), `4` (Faible/Standard) | dérivé (Membre 2) | `("Priority", "P1", 1)` |
+| `Priority(p,niveau)` | 2 | Niveau de priorité dérivé : `1` (Critique/Imméd.), `2` (Élevé/Urgent), `3` (Modéré), `4` (Faible/Standard). Un seul niveau par patient (R26–R28 en négation par l'échec) | dérivé (Membre 2) | `("Priority", "P1", 1)` |
 | `MonitoringRequired(p)` | 1 | Surveillance continue recommandée | dérivé (Membre 2) | `("MonitoringRequired", "P1")` |
 | `ResourceConflictMLDL(p)` | 1 | Divergence détectée entre `ML_Risk` et `DL_Risk` résolue par le pont ML/DL | dérivé (Membre 2) | `("ResourceConflictMLDL", "P1")` |
 

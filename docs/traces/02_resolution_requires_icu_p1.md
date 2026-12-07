@@ -83,21 +83,18 @@
 - `C73` : `¬ModerateRisk(x_1) ∨ RequiresEmergencyBed(x_1)` *(R23)*
 - `C74` : `¬PatientWaiting(x_1) ∨ RequiresExamRoom(x_1)` *(R24)*
 - `C75` : `¬CriticalRisk(x_1) ∨ Priority(x_1,1)` *(R25)*
-- `C76` : `¬HighRisk(x_1) ∨ Priority(x_1,2)` *(R26)*
-- `C77` : `¬ModerateRisk(x_1) ∨ Priority(x_1,3)` *(R27)*
-- `C78` : `¬Patient(x_1) ∨ Priority(x_1,4)` *(R28)*
-- `C79` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
-- `C80` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
-- `C81` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
-- `C82` : `¬RequiresICU(P1)` *(négation de la requête — SoS)*
+- `C76` : `¬Age(P1,72) ∨ Elderly(P1)` *(R01(inst))*
+- `C77` : `¬RespiratoryRate(P1,26) ∨ Tachypnea(P1)` *(R02(inst))*
+- `C78` : `¬OxygenSaturation(P1,87) ∨ SevereHypoxia(P1)` *(R03(inst))*
+- `C79` : `¬RequiresICU(P1)` *(négation de la requête — SoS)*
 
 ## Chemin de réfutation jusqu'à `□`
 
-1. `Étape 1 [C83] : C82 + C65 sur (¬RequiresICU(P1) , RequiresICU(x_1_b65)) unif={x_1_b65/P1} => ¬CriticalRisk(P1)`
-1. `Étape 2 [C84] : C83 + C59 sur (¬CriticalRisk(P1) , CriticalRisk(x_1_b140)) unif={x_1_b140/P1} => ¬LowBloodPressure(P1) ∨ ¬SevereHypoxia(P1)`
-1. `Étape 5 [C87] : C84 + C26 sur (¬LowBloodPressure(P1) , LowBloodPressure(P1)) unif={} => ¬SevereHypoxia(P1)`
-1. `Étape 7 [C89] : C87 + C81 sur (¬SevereHypoxia(P1) , SevereHypoxia(P1)) unif={} => ¬OxygenSaturation(P1,87)`
-1. `Étape 8 [C90] : C89 + C32 sur (¬OxygenSaturation(P1,87) , OxygenSaturation(P1,87)) unif={} => □`
+1. `Étape 1 [C80] : C79 + C65 sur (¬RequiresICU(P1) , RequiresICU(x_1_b65)) unif={x_1_b65/P1} => ¬CriticalRisk(P1)`
+1. `Étape 2 [C81] : C80 + C59 sur (¬CriticalRisk(P1) , CriticalRisk(x_1_b137)) unif={x_1_b137/P1} => ¬LowBloodPressure(P1) ∨ ¬SevereHypoxia(P1)`
+1. `Étape 5 [C84] : C81 + C26 sur (¬LowBloodPressure(P1) , LowBloodPressure(P1)) unif={} => ¬SevereHypoxia(P1)`
+1. `Étape 7 [C86] : C84 + C78 sur (¬SevereHypoxia(P1) , SevereHypoxia(P1)) unif={} => ¬OxygenSaturation(P1,87)`
+1. `Étape 8 [C87] : C86 + C32 sur (¬OxygenSaturation(P1,87) , OxygenSaturation(P1,87)) unif={} => □`
 
 ## Commentaire pédagogique
 
