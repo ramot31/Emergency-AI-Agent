@@ -25,7 +25,7 @@ recherche A* (`search/`) et planification (`planning/`) ; la ligne `[INIT]` du j
 
 Calibration des probabilités (`calibration.py`, *temperature scaling*, la classe prédite ne change pas) :
 `python -m dl.calibrate_dl` ajuste la température du DL sur la validation et l'enregistre dans
-`dl/artifacts/calibration.json`, lu par `dl/predict_dl.py` (à relancer après `python -m dl.train_dl`) ;
+`dl/artifacts/calibration.json`, lu par `dl/predict_dl.py` (relancé automatiquement par `python -m dl.train_dl`) ;
 `python -m ml.calibrate_ml` mesure la calibration du ML sans la modifier. Comparaison LSTM / baseline sur
 5 découpages par patient : `python -m dl.compare_splits`.
 

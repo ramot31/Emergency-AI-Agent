@@ -61,7 +61,7 @@ Sur ce seul découpage, les patients en détérioration ne sont que 114 : le LST
 
 ## 6. Calibration des probabilités
 
-Le pont ML/DL (Membre 2) donne la priorité au DL si sa probabilité est `>= 0.80` : ce score doit refléter la fréquence réelle de bonnes réponses. `python -m dl.calibrate_dl` applique le *temperature scaling* (module commun `calibration.py`) : `softmax(logits / T)`, avec un seul paramètre `T` ajusté en minimisant la log-loss sur la **validation** (241 patients jamais vus à l'entraînement), puis mesuré sur le test. La fonction est croissante : la classe prédite, l'accuracy, le F1 et les matrices de confusion ne changent pas. `T` est enregistré dans `dl/artifacts/calibration.json` et appliqué par `predict_dl.py` (T = 1 si le fichier est absent). Il faut relancer la calibration après chaque `python -m dl.train_dl`.
+Le pont ML/DL (Membre 2) donne la priorité au DL si sa probabilité est `>= 0.80` : ce score doit refléter la fréquence réelle de bonnes réponses. `python -m dl.calibrate_dl` applique le *temperature scaling* (module commun `calibration.py`) : `softmax(logits / T)`, avec un seul paramètre `T` ajusté en minimisant la log-loss sur la **validation** (241 patients jamais vus à l'entraînement), puis mesuré sur le test. La fonction est croissante : la classe prédite, l'accuracy, le F1 et les matrices de confusion ne changent pas. `T` est enregistré dans `dl/artifacts/calibration.json` et appliqué par `predict_dl.py` (T = 1 si le fichier est absent). `python -m dl.train_dl` relance automatiquement la calibration après l'entraînement, pour que `T` corresponde toujours au modèle enregistré.
 
 | Test (240 patients) | ECE | Brier | Log-loss | Confiance moyenne | Accuracy |
 |---|---|---|---|---|---|

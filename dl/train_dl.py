@@ -340,3 +340,9 @@ if __name__ == "__main__":
     print(f"Modèle retenu : {res['selected_model'].upper()}")
     print("\n--- Comparaison globale (Test) ---")
     print(pd.read_csv(DEFAULT_ARTIFACT_DIR / "model_comparison.csv").to_string(index=False))
+
+    # Le modèle a changé : la température de calibration doit être ré-ajustée sur la validation
+    from .calibrate_dl import calibrate
+    cal = calibrate()
+    print()
+    print(f"Calibration : T = {cal['temperature']} (ECE test {cal['test_avant']['ece']} -> {cal['test_apres']['ece']})")
