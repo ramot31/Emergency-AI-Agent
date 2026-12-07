@@ -19,7 +19,7 @@ from typing import Any, Mapping
 
 from agent import Agent
 from facts import fact_str, state_to_facts
-from interface import apply_event
+from interface import EVENT_ALIASES, apply_event
 from kb import KnowledgeBase
 from planning import actions as A
 from planning.plan_validator import validate_plan
@@ -33,9 +33,6 @@ WATCHED = ("ModerateRisk", "HighRisk", "CriticalRisk", "RequiresUrgentEvaluation
            "ResourceConflictMLDL")
 
 # Noms d'événements du contrat n°9 -> événements de l'interface du Membre 1
-EVENT_ALIASES = {"icu_unavailable": "resource_unavailable",
-                 "doctor_unavailable": "resource_unavailable",
-                 "bed_unavailable": "resource_unavailable"}
 
 LABELS = {3: "critique", 2: "élevée", 1: "modérée", 0: "standard"}
 

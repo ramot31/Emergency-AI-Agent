@@ -18,9 +18,22 @@ def load_scenario(path) -> State:
     return s
 
 
+# Noms d'événements du contrat n°9 acceptés comme synonymes
+EVENT_ALIASES = {"icu_unavailable": "resource_unavailable",
+                 "doctor_unavailable": "resource_unavailable",
+                 "bed_unavailable": "resource_unavailable"}
+
+
+def load_events(path) -> list:
+    """Lit un fichier d'événements : un seul événement (objet JSON) ou une liste d'événements."""
+    data = json.load(open(path, encoding="utf-8"))
+    return data if isinstance(data, list) else [data]
+
+
 def apply_event(s: State, ev: dict):
-    """Evénements : new_patient, new_measurement, resource_unavailable, resource_available."""
-    t = ev["type"]
+    """Evénements : new_patient, new_measurement, resource_unavailable, resource_available
+    (ainsi que les synonymes de EVENT_ALIASES, ex. icu_unavailable)."""
+    t = EVENT_ALIASES.get(ev["type"], ev["type"])
     if t == "new_patient":
         p = dict(ev["patient"]); hist = p.pop("history", [])
         pat = Patient(**p); pat.history = hist; s.add_patient(pat)

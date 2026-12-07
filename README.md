@@ -2,7 +2,19 @@
 Démo environnement : `python main_demo.py scenarios/scenario_complet.json scenarios/event_icu_indisponible.json`
 Démo agent complet : `python demo_agent.py`
 Tests : `python -m pytest -q`  (ou `python test_env.py`)
-Saisie d'un patient : `python cli_saisie.py`
+
+### Saisir une situation et lancer l'agent complet
+- `python cli_saisie.py` : formulaire en ligne de commande. Il propose quatre événements : nouveau patient (avec mesures
+  antérieures facultatives pour le DL), nouvelle mesure, ressource indisponible (ex. `ICU1`), ressource de nouveau
+  disponible. Il enregistre ces événements dans `scenarios/event_saisie.json`, puis peut lancer l'agent immédiatement.
+- `python lancer_agent.py [ETAT.json] [-e EVENEMENTS.json ...] [--apres N] [--journal FICHIER]` : exécute l'agent
+  complet (faits -> ML/DL -> KB -> logique -> recherche A* -> plan), exécute `N` actions du plan (2 par défaut),
+  applique les événements puis replanifie. Exemple :
+  `python lancer_agent.py scenarios/scenario_complet.json -e scenarios/event_nouveau_patient_critique.json -e scenarios/event_icu_indisponible.json`
+- `python lancer_agent.py scenarios/dyn_b_deterioration_p1.json` : rejoue un scénario dynamique scripté.
+- Un fichier d'événements contient un événement ou une liste d'événements ; `icu_unavailable`, `doctor_unavailable`
+  et `bed_unavailable` sont acceptés comme synonymes de `resource_unavailable`.
+
 Fichiers : environment.py (état), facts.py (faits), interface.py (JSON/événements), agent.py (orchestrateur),
 stubs.py (modules factices, utilisés seulement en repli si un vrai module est inutilisable).
 Par défaut, `Agent` branche les vrais modules : ML (`ml/`), DL (`dl/`), logique (`kb.py`),

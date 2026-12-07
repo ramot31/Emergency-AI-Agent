@@ -122,7 +122,13 @@ def run_end_to_end(echo: bool = True, pause: Pause | None = None, **agent_kw) ->
 
 def run_dynamic(name: str, echo: bool = True, pause: Pause | None = None,
                 **agent_kw) -> DynamicAgent:
-    script = load_script(name)
+    return run_script(load_script(name), echo, pause, **agent_kw)
+
+
+def run_script(script: dict[str, Any], echo: bool = True, pause: Pause | None = None,
+               **agent_kw) -> DynamicAgent:
+    """Exécute un scénario au format `scenarios/dyn_*.json` : état initial (`initial`),
+    puis des phases (`executer` actions, puis `evenements`). Utilisé par `lancer_agent.py`."""
     agent = _new_agent(script["initial"], echo, **agent_kw)
     agent.log("AVERTISSEMENT", DISCLAIMER)
     _title(agent, "SCÉNARIO " + script["titre"], pause)
