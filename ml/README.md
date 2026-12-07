@@ -79,6 +79,7 @@ python -m ml.evaluate_external
 python -m ml.analyze_scores
 python -m ml.compare_policies
 python -m ml.final_policy_evaluation
+python -m ml.calibrate_ml
 ```
 
 La démonstration cherche dans les données de développement un patient pour lequel la prédiction réelle modifie les exigences exportées par la KB. Elle compare les faits et traces avec et sans ML ; elle ne teste ni le vrai DL ni un algorithme de recherche ou de planification. Le chemin de l'arbre présente les seuils prétraités et leur équivalent approximatif dans l'unité d'origine, après bornage et imputation ; il ne démontre pas un lien causal médical. L'explication est disponible pour l'arbre actuellement retenu.
@@ -94,6 +95,8 @@ Le pont applique désormais une modération ciblée lorsque seul le ML est prés
 `python -m ml.compare_policies` compare règles seules, ancienne politique et politique modérée en exécutant le vrai pont et les vraies règles sur les observations complètes du jeu synthétique complémentaire ; l'ancienne politique ne diffère que par la désactivation de la modération. Les éventuelles conclusions d'évaluation urgente sont comptabilisées séparément du niveau de risque. Ce jeu est déjà connu et a servi à examiner le compromis : il ne permet pas de validation indépendante ni de démontrer que la politique est optimale. La comparaison n'appelle ni le DL ni l'allocation et exclut les mesures manquantes.
 
 `python -m ml.analyze_scores` enregistre `score_analysis.json` et `threshold_analysis.csv` : répartition des scores de la classe prédite, taux de bonnes classifications et comparaison descriptive de seuils du ML seul. Une prédiction non acceptée n'est pas une classe `Low` et cette analyse ne reproduit pas les décisions du pont. Le Brier multiclasse est la moyenne de la somme des écarts quadratiques aux étiquettes binaires ; plus faible est préférable sur un même jeu. Ces mesures sur données synthétiques déjà consultées ne valident pas les scores ni un seuil pour la pratique.
+
+`python -m ml.calibrate_ml` mesure la calibration des scores (ECE, Brier, log-loss, table de fiabilité ; module commun `calibration.py`) et estime une température sur des prédictions hors échantillon de l'apprentissage. Résultat dans `calibration.json` : les scores bruts sont déjà proches de la fréquence observée (ECE de test 0,044) et la température n'est pas appliquée en inférence (raisons dans le fichier et dans `docs/rapport_bloc3_ml.md`).
 
 `python -m ml.final_policy_evaluation` évalue les politiques sur un tirage distinct créé après le choix de la modération (graine 734921). Le fichier est maintenant consulté et ne doit plus servir de jeu final vierge pour un futur réglage. Il utilise les mêmes règles de génération et ne constitue pas une validation externe clinique ; les mesures manquantes sont exclues de cette comparaison.
 

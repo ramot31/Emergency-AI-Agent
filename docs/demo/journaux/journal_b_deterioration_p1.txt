@@ -4,12 +4,12 @@
 [CYCLE] Cycle de décision n°1 sur l'état v11
 [ETAT] [v11] 3 patients en attente | médecins dispo: ['D1', 'D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,Medium,0.94)
-[DL] DL_Risk(P1,Medium,0.95)
+[DL] DL_Risk(P1,Medium,0.93)
 [ML] ML_Risk(P2,Low,0.93)
 [DL] P2 : séquence trop courte, pas de DL_Risk
 [ML] ML_Risk(P3,Low,0.93)
 [DL] P3 : séquence trop courte, pas de DL_Risk
-[LOGIQUE] [BRIDGE_AGREE] ML_Risk(P1,Medium,0.937) ^ DL_Risk(P1,Medium,0.9492) -> ModerateRisk(P1) {p/P1} (accord ML/DL)
+[LOGIQUE] [BRIDGE_AGREE] ML_Risk(P1,Medium,0.937) ^ DL_Risk(P1,Medium,0.9262) -> ModerateRisk(P1) {p/P1} (accord ML/DL)
 [LOGIQUE] [R01] Age(P1,72) -> Elderly(P1) {a/72, x/P1}
 [LOGIQUE] [R13] Patient(P2) ^ Fever(P2) -> ModerateRisk(P2) {x/P2}
 [LOGIQUE] [R19] Patient(P3) ^ HasSymptom(P3,AbdominalPain) -> RequiresSpecialist(P3,General) {x/P3}
@@ -49,13 +49,13 @@
 [EXEC] StartMonitoring(P2)
 [=====] CHANGEMENT : Mesure t2 du sujet (le plan initial est terminé)
 [EVENEMENT] {'type': 'new_measurement', 'patient': 'P1', 'hr': 112, 'bp': 105, 'spo2': 93}
-[DL] re-inférence P1 : Medium(0.95) -> High(0.93)
+[DL] re-inférence P1 : Medium(0.93) -> High(0.90)
 [KB] retirés / invalidés par l'événement : HeartRate(P1,105), OxygenSaturation(P1,95)
 [CHANGEMENT] Plan obsolète (construit sur v16, état actuel v17) -> 0 action(s) restante(s) abandonnée(s)
 [CYCLE] Cycle de décision n°2 sur l'état v17
 [ETAT] [v17] 1 patients en attente | médecins dispo: [] | lits urgence dispo: [] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,Medium,0.66)
-[DL] DL_Risk(P1,High,0.93)
+[DL] DL_Risk(P1,High,0.90)
 [ML] ML_Risk(P2,Low,0.93)
 [DL] P2 : séquence trop courte, pas de DL_Risk
 [ML] ML_Risk(P3,Low,0.93)
@@ -79,22 +79,22 @@
 [EXEC] UrgentEvaluation(P1)
 [EXEC] StartMonitoring(P1)
 [EXEC] ReEvaluate(P1)
-[REEVALUATION] P1 : ML=Medium(0.66), DL=High(0.93)
+[REEVALUATION] P1 : ML=Medium(0.66), DL=High(0.90)
 [=====] CHANGEMENT : Mesures t3, t4 et t5 du sujet : détérioration rapide
 [EVENEMENT] {'type': 'new_measurement', 'patient': 'P1', 'hr': 118, 'bp': 98, 'spo2': 91}
-[DL] re-inférence P1 : High(0.93) -> High(0.65)
+[DL] re-inférence P1 : High(0.90) -> High(0.63)
 [KB] retirés / invalidés par l'événement : HeartRate(P1,112), OxygenSaturation(P1,93)
 [EVENEMENT] {'type': 'new_measurement', 'patient': 'P1', 'hr': 125, 'bp': 90, 'spo2': 89}
-[DL] re-inférence P1 : High(0.65) -> Critical(0.98)
+[DL] re-inférence P1 : High(0.63) -> Critical(0.97)
 [KB] retirés / invalidés par l'événement : HeartRate(P1,118), OxygenSaturation(P1,91)
 [EVENEMENT] {'type': 'new_measurement', 'patient': 'P1', 'hr': 132, 'bp': 84, 'spo2': 87}
-[DL] re-inférence P1 : Critical(0.98) -> Critical(1.00)
+[DL] re-inférence P1 : Critical(0.97) -> Critical(0.99)
 [KB] retirés / invalidés par l'événement : HeartRate(P1,125), OxygenSaturation(P1,89)
 [CHANGEMENT] Plan obsolète (construit sur v17, état actuel v20) -> 0 action(s) restante(s) abandonnée(s)
 [CYCLE] Cycle de décision n°3 sur l'état v20
 [ETAT] [v20] 1 patients en attente | médecins dispo: [] | lits urgence dispo: [] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,High,0.99)
-[DL] DL_Risk(P1,Critical,1.00)
+[DL] DL_Risk(P1,Critical,0.99)
 [ML] ML_Risk(P2,Low,0.93)
 [DL] P2 : séquence trop courte, pas de DL_Risk
 [ML] ML_Risk(P3,Low,0.93)
@@ -124,7 +124,7 @@
 [EXEC] TransferPatient(P1,ICU1)
 [EXEC] StartMonitoring(P1)
 [EXEC] ReEvaluate(P1)
-[REEVALUATION] P1 : ML=High(0.99), DL=Critical(1.00)
+[REEVALUATION] P1 : ML=High(0.99), DL=Critical(0.99)
 [BILAN] 3 cycle(s), 2 replanification(s)
 [BILAN] P1 : pris en charge (bed=ICU1, doctor=D1, equipment=M1, room=R1)
 [BILAN] P2 : pris en charge (bed=E2, doctor=D2)

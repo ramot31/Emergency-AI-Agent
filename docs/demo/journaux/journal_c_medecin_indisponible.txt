@@ -4,13 +4,13 @@
 [CYCLE] Cycle de décision n°1 sur l'état v11
 [ETAT] [v11] 3 patients en attente | médecins dispo: ['D1', 'D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,High,0.99)
-[DL] DL_Risk(P1,Critical,1.00)
+[DL] DL_Risk(P1,Critical,0.99)
 [ML] ML_Risk(P2,Low,0.93)
 [DL] P2 : séquence trop courte, pas de DL_Risk
 [ML] ML_Risk(P3,Low,0.93)
 [DL] P3 : séquence trop courte, pas de DL_Risk
-[LOGIQUE] [BRIDGE_CONFLICT] Conflit ML=High(0.99) vs DL=Critical(1.00) : DL prime (1.00 >= 0.80, analyse temporelle)
-[LOGIQUE] [BRIDGE_ML_DL] ML_Risk(P1,High,0.9948) ^ DL_Risk(P1,Critical,0.9957) -> CriticalRisk(P1) {p/P1} (DL)
+[LOGIQUE] [BRIDGE_CONFLICT] Conflit ML=High(0.99) vs DL=Critical(0.99) : DL prime (0.99 >= 0.80, analyse temporelle)
+[LOGIQUE] [BRIDGE_ML_DL] ML_Risk(P1,High,0.9948) ^ DL_Risk(P1,Critical,0.9921) -> CriticalRisk(P1) {p/P1} (DL)
 [LOGIQUE] [BRIDGE_ML_CHESTPAIN] ML_Risk(P1,High,0.9948) ^ HasSymptom(P1,ChestPain) -> RequiresUrgentEvaluation(P1) {p/P1} (ML=High(0.99) + ChestPain)
 [LOGIQUE] [R01] Age(P1,72) -> Elderly(P1) {a/72, x/P1}
 [LOGIQUE] [R02] RespiratoryRate(P1,26) -> Tachypnea(P1) {r/26, x/P1}
@@ -63,7 +63,7 @@
 [CYCLE] Cycle de décision n°2 sur l'état v15
 [ETAT] [v15] 2 patients en attente | médecins dispo: ['D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: []
 [ML] ML_Risk(P1,High,0.99)
-[DL] DL_Risk(P1,Critical,1.00)
+[DL] DL_Risk(P1,Critical,0.99)
 [ML] ML_Risk(P2,Low,0.93)
 [DL] P2 : séquence trop courte, pas de DL_Risk
 [ML] ML_Risk(P3,Low,0.93)
@@ -96,14 +96,14 @@
 [EXEC] TransferPatient(P1,ICU1)
 [EXEC] StartMonitoring(P1)
 [EXEC] ReEvaluate(P1)
-[REEVALUATION] P1 : ML=High(0.99), DL=Critical(1.00)
+[REEVALUATION] P1 : ML=High(0.99), DL=Critical(0.99)
 [=====] CHANGEMENT : Le cardiologue D1 redevient disponible
 [EVENEMENT] {'type': 'resource_available', 'id': 'D1'}
 [CHANGEMENT] Plan obsolète (construit sur v18, état actuel v19) -> 0 action(s) restante(s) abandonnée(s)
 [CYCLE] Cycle de décision n°3 sur l'état v19
 [ETAT] [v19] 2 patients en attente | médecins dispo: ['D1'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: []
 [ML] ML_Risk(P1,High,0.99)
-[DL] DL_Risk(P1,Critical,1.00)
+[DL] DL_Risk(P1,Critical,0.99)
 [ML] ML_Risk(P2,Low,0.93)
 [DL] P2 : séquence trop courte, pas de DL_Risk
 [ML] ML_Risk(P3,Low,0.93)
@@ -131,7 +131,7 @@
 [EXEC] UrgentEvaluation(P1)
 [EXEC] StartMonitoring(P1)
 [EXEC] ReEvaluate(P1)
-[REEVALUATION] P1 : ML=High(0.99), DL=Critical(1.00)
+[REEVALUATION] P1 : ML=High(0.99), DL=Critical(0.99)
 [EXEC] AssignDoctor(P2,D2)
 [EXEC] ReserveBed(P2,E1)
 [EXEC] TransferPatient(P2,E1)

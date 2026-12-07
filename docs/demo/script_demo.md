@@ -54,8 +54,10 @@ Le mode `--pause` affiche un chronomètre avant chaque section.
   candidates ; pas de garantie globale (décomposition par priorité).
 - **Pourquoi P4 n'a-t-il pas pris la place de P1 ?** Même priorité : premier arrivé, premier
   servi. La préemption n'a lieu que pour une priorité strictement supérieure.
-- **Les 0,99 et 1,00 sont-ils fiables ?** Non au sens clinique : modèles entraînés sur des
-  données synthétiques, scores non calibrés.
+- **Les 0,99 sont-ils fiables ?** Sur les données simulées, le DL est calibré (temperature
+  scaling, ECE de test 0,034 → 0,018) : quand il annonce plus de 0,9, il a raison dans 96 %
+  des cas. Le ML n'est pas recalibré (ECE 0,044, voir `ml/artifacts/calibration.json`).
+  Aucune valeur clinique : données synthétiques.
 
 ## Plan de secours
 | Problème | Solution |

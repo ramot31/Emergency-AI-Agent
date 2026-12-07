@@ -1,0 +1,119 @@
+{
+  "methode": "temperature scaling (un paramètre, ordre des classes conservé)",
+  "temperature": 1.8391,
+  "temperature_appliquee": 1.0,
+  "decision": "non appliquée : pas d'ensemble de validation pour le modèle final ; T estimé sur des arbres réentraînés (biaisé) ; sur le test, la correction dégrade l'ECE (constat a posteriori, qui rend l'ECE de test non indépendant de cette décision)",
+  "ajustement_sur": "prédictions hors échantillon de l'apprentissage (1800 patients, 4 plis)",
+  "ajustement_avant": {
+    "ece": 0.0733,
+    "brier": 0.3351,
+    "log_loss": 0.6535,
+    "confiance_moyenne": 0.8294,
+    "accuracy": 0.7561
+  },
+  "ajustement_apres": {
+    "ece": 0.0617,
+    "brier": 0.33,
+    "log_loss": 0.5863,
+    "confiance_moyenne": 0.7289,
+    "accuracy": 0.7561
+  },
+  "test_avant": {
+    "ece": 0.044,
+    "brier": 0.3372,
+    "log_loss": 0.6568,
+    "confiance_moyenne": 0.7966,
+    "accuracy": 0.7567
+  },
+  "test_apres": {
+    "ece": 0.08,
+    "brier": 0.3403,
+    "log_loss": 0.607,
+    "confiance_moyenne": 0.6997,
+    "accuracy": 0.7567
+  },
+  "fiabilite_test_avant": [
+    {
+      "tranche": "[0.3, 0.4[",
+      "effectif": 5,
+      "confiance_moyenne": 0.3852,
+      "taux_correct": 0.6
+    },
+    {
+      "tranche": "[0.5, 0.6[",
+      "effectif": 84,
+      "confiance_moyenne": 0.5341,
+      "taux_correct": 0.5357
+    },
+    {
+      "tranche": "[0.6, 0.7[",
+      "effectif": 148,
+      "confiance_moyenne": 0.6638,
+      "taux_correct": 0.6284
+    },
+    {
+      "tranche": "[0.7, 0.8[",
+      "effectif": 64,
+      "confiance_moyenne": 0.757,
+      "taux_correct": 0.5312
+    },
+    {
+      "tranche": "[0.8, 0.9[",
+      "effectif": 16,
+      "confiance_moyenne": 0.8658,
+      "taux_correct": 0.6875
+    },
+    {
+      "tranche": "[0.9, 1.0[",
+      "effectif": 283,
+      "confiance_moyenne": 0.9563,
+      "taux_correct": 0.947
+    }
+  ],
+  "fiabilite_test_apres": [
+    {
+      "tranche": "[0.3, 0.4[",
+      "effectif": 5,
+      "confiance_moyenne": 0.3361,
+      "taux_correct": 0.6
+    },
+    {
+      "tranche": "[0.4, 0.5[",
+      "effectif": 70,
+      "confiance_moyenne": 0.4897,
+      "taux_correct": 0.6143
+    },
+    {
+      "tranche": "[0.5, 0.6[",
+      "effectif": 204,
+      "confiance_moyenne": 0.5605,
+      "taux_correct": 0.5833
+    },
+    {
+      "tranche": "[0.6, 0.7[",
+      "effectif": 23,
+      "confiance_moyenne": 0.6267,
+      "taux_correct": 0.4348
+    },
+    {
+      "tranche": "[0.7, 0.8[",
+      "effectif": 17,
+      "confiance_moyenne": 0.7423,
+      "taux_correct": 0.7647
+    },
+    {
+      "tranche": "[0.8, 0.9[",
+      "effectif": 176,
+      "confiance_moyenne": 0.8067,
+      "taux_correct": 0.9545
+    },
+    {
+      "tranche": "[0.9, 1.0[",
+      "effectif": 105,
+      "confiance_moyenne": 0.9572,
+      "taux_correct": 0.9333
+    }
+  ],
+  "evaluation_sur": "test (600 patients)",
+  "modele": "DecisionTreeClassifier"
+}

@@ -53,7 +53,7 @@ E1, E2, ICU1 ; R1).
 | Étape | Résultat observé dans le journal |
 |---|---|
 | ML (P1) | `ML_Risk(P1,High,0.99)` |
-| DL (P1) | `DL_Risk(P1,Critical,1.00)` (valeur 0,9957) ; P2 et P3 : séquence trop courte |
+| DL (P1) | `DL_Risk(P1,Critical,0.99)` (valeur calibrée 0,9921) ; P2 et P3 : séquence trop courte |
 | Pont ML/DL | conflit High / Critical ; le DL prime → `CriticalRisk(P1)` |
 | Logique | `RequiresICU(P1)`, `RequiresSpecialist(P1,Cardiology)`, `RequiresUrgentEvaluation(P1)` |
 | Résolution | `RequiresICU(P1)` prouvé en 2 étapes (clause vide), à partir des faits de base et des conclusions du pont |
@@ -90,9 +90,9 @@ les règles ne classent pas P1 critique dès le départ.
 
 | Mesures | DL | Conclusions | Réaction |
 |---|---|---|---|
-| t1 | Medium (0,95) | risque modéré | lit d'urgence E1 |
-| t2 | High (0,93) | `HighRisk`, cardiologue, évaluation urgente | D1 conservé : évaluation urgente, surveillance, réévaluation |
-| t3 → t5 (reçues ensemble) | High (0,65) → Critical (0,98) → Critical (1,00) | `CriticalRisk`, `RequiresICU` | `ReleaseResource(P1,E1) → ReserveICUBed(P1,ICU1) → UrgentEvaluation → TransferPatient → …` |
+| t1 | Medium (0,93) | risque modéré | lit d'urgence E1 |
+| t2 | High (0,90) | `HighRisk`, cardiologue, évaluation urgente | D1 conservé : évaluation urgente, surveillance, réévaluation |
+| t3 → t5 (reçues ensemble) | High (0,63) → Critical (0,97) → Critical (0,99) | `CriticalRisk`, `RequiresICU` | `ReleaseResource(P1,E1) → ReserveICUBed(P1,ICU1) → UrgentEvaluation → TransferPatient → …` |
 
 P2, stable, n'est pas dérangé.
 

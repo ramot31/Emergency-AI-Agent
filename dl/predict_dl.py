@@ -12,7 +12,10 @@ from typing import Any, Mapping
 
 import torch
 
+from calibration import load_temperature
+
 from .config import (
+    DEFAULT_ARTIFACT_DIR,
     DEFAULT_MODEL_PATH,
     DEFAULT_SCALER_PATH,
     MIN_SEQ_LEN,
@@ -20,6 +23,9 @@ from .config import (
 )
 from .model import TemporalRiskNet
 from .preprocessing import SequenceScaler
+
+# Température de calibration (python -m dl.calibrate_dl) ; 1,0 si le fichier est absent
+CALIBRATION_PATH = DEFAULT_ARTIFACT_DIR / "calibration.json"
 
 
 @lru_cache(maxsize=4)
@@ -64,7 +70,10 @@ def predict_deterioration(
     model_path: str | Path | None = None,
     scaler_path: str | Path | None = None,
 ) -> tuple[str, float] | None:
-    """Prédit `(niveau, probabilité)` à partir d'une séquence de mesures, ou `None` si < 3 mesures."""
+    """Prédit `(niveau, probabilité calibrée)` à partir d'une séquence, ou `None` si < 3 mesures.
+
+    La probabilité est calibrée par temperature scaling (`calibration.py`) : softmax(logits / T),
+    T ajusté sur la validation. La classe prédite est inchangée par la calibration."""
     history = sequence.history if hasattr(sequence, "history") else sequence
     if not history or len(history) < MIN_SEQ_LEN:
         return None
@@ -76,7 +85,8 @@ def predict_deterioration(
 
     with torch.no_grad():
         logits = model(x_tensor, len_tensor)
-        probs = torch.softmax(logits, dim=1)[0]
+        temperature = load_temperature(str(CALIBRATION_PATH))
+        probs = torch.softmax(logits / temperature, dim=1)[0]
         idx = int(probs.argmax().item())
         return RISK_LEVELS[idx], round(float(probs[idx].item()), 4)
 

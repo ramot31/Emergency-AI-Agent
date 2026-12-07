@@ -42,10 +42,21 @@ La commande `python -m ml.demo_cooperation` illustre l'apport du ML avec un pati
 
 `python -m ml.explain_ml` affiche, pour P1, P2 et P3, les probabilités calculées et le chemin des conditions de l'arbre. Pour P1, le chemin utilise notamment la fréquence cardiaque, la pression systolique et la SpO2 ; les seuils prétraités et leurs équivalents approximatifs dans les unités d'origine sont affichés après bornage et imputation. P1 reste un scénario illustratif lié aux hypothèses de génération et non une validation indépendante.
 
+## Calibration des probabilités
+
+Le pont ML/DL compare les scores à des seuils (0,75 ; 0,80 ; 0,85) : un score de 0,95 doit donc correspondre à environ 95 % de bonnes réponses. `python -m ml.calibrate_ml` mesure cette calibration avec le module commun `calibration.py` (ECE, Brier multiclasse, log-loss, table de fiabilité) et estime une correction par *temperature scaling*, qui ne change jamais la classe prédite. La température est ajustée sur des prédictions hors échantillon de la partie apprentissage (validation croisée à quatre plis), puis mesurée sur le test. Résultats dans `ml/artifacts/calibration.json` :
+
+| Test (300 patients) | ECE | Brier | Log-loss | Confiance moyenne | Accuracy |
+|---|---|---|---|---|---|
+| Scores bruts | 0,044 | 0,337 | 0,657 | 0,797 | 75,67 % |
+| Avec T = 1,84 | 0,080 | 0,340 | 0,607 | 0,700 | 75,67 % |
+
+Les scores bruts de l'arbre sont déjà raisonnablement calibrés : dans la tranche de confiance 0,9 à 1,0 (283 patients), la confiance moyenne est de 0,956 pour 94,7 % de bonnes réponses. La correction n'est **pas appliquée** en inférence : le modèle final n'a pas d'ensemble de validation propre, la température est estimée sur des arbres réentraînés sur trois quarts des données (donc différents du modèle déployé), et elle dégrade l'ECE de test même si elle améliore la log-loss. Ce dernier constat a été fait sur le test : celui-ci ne peut donc plus servir à juger indépendamment cette décision. `predict_ml.py` renvoie les scores bruts.
+
 ## ML versus DL
 
 Le ML utilise une photographie des constantes actuelles et des symptômes structurés : il fournit une estimation rapide et interprétable à partir de variables tabulaires. Le DL du membre 4 analyse au contraire une séquence de mesures pour détecter une dégradation ou une amélioration. Les deux modules partagent les quatre classes et leur format de sortie, mais aucune donnée temporelle n'est transmise au ML.
 
 ## Limites
 
-Les données et leurs étiquettes sont synthétiques ; elles reflètent les hypothèses de simulation et non des pratiques hospitalières. Une partie des données a été générée autour du cas P1 : sa prédiction sert à la démonstration d'intégration et ne constitue pas une validation indépendante. Les métriques ne démontrent pas de validité clinique, les probabilités ne sont pas calibrées pour la pratique et des erreurs de classement restent possibles. Le système ne doit jamais être utilisé pour un diagnostic, un triage ou une décision médicale réelle.
+Les données et leurs étiquettes sont synthétiques ; elles reflètent les hypothèses de simulation et non des pratiques hospitalières. Une partie des données a été générée autour du cas P1 : sa prédiction sert à la démonstration d'intégration et ne constitue pas une validation indépendante. Les métriques ne démontrent pas de validité clinique, la calibration n'est mesurée que sur des données simulées et des erreurs de classement restent possibles. Le système ne doit jamais être utilisé pour un diagnostic, un triage ou une décision médicale réelle.

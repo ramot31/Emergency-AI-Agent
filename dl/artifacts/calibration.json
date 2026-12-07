@@ -1,0 +1,112 @@
+{
+  "methode": "temperature scaling (un paramètre, ordre des classes conservé)",
+  "temperature": 1.121,
+  "temperature_appliquee": 1.121,
+  "decision": "appliquée : T est ajusté avec le modèle final lui-même sur des patients de validation jamais vus à l'entraînement (protocole standard du temperature scaling)",
+  "ajustement_sur": "validation (241 patients, découpage par patient)",
+  "ajustement_avant": {
+    "ece": 0.0367,
+    "brier": 0.1391,
+    "log_loss": 0.2298,
+    "confiance_moyenne": 0.929,
+    "accuracy": 0.9087
+  },
+  "ajustement_apres": {
+    "ece": 0.0371,
+    "brier": 0.1369,
+    "log_loss": 0.2276,
+    "confiance_moyenne": 0.9172,
+    "accuracy": 0.9087
+  },
+  "test_avant": {
+    "ece": 0.0338,
+    "brier": 0.1665,
+    "log_loss": 0.2789,
+    "confiance_moyenne": 0.9134,
+    "accuracy": 0.8833
+  },
+  "test_apres": {
+    "ece": 0.0182,
+    "brier": 0.1648,
+    "log_loss": 0.2739,
+    "confiance_moyenne": 0.9016,
+    "accuracy": 0.8833
+  },
+  "fiabilite_test_avant": [
+    {
+      "tranche": "[0.4, 0.5[",
+      "effectif": 1,
+      "confiance_moyenne": 0.499,
+      "taux_correct": 0.0
+    },
+    {
+      "tranche": "[0.5, 0.6[",
+      "effectif": 16,
+      "confiance_moyenne": 0.5518,
+      "taux_correct": 0.5
+    },
+    {
+      "tranche": "[0.6, 0.7[",
+      "effectif": 11,
+      "confiance_moyenne": 0.6521,
+      "taux_correct": 0.6364
+    },
+    {
+      "tranche": "[0.7, 0.8[",
+      "effectif": 6,
+      "confiance_moyenne": 0.7592,
+      "taux_correct": 0.8333
+    },
+    {
+      "tranche": "[0.8, 0.9[",
+      "effectif": 27,
+      "confiance_moyenne": 0.8487,
+      "taux_correct": 0.7778
+    },
+    {
+      "tranche": "[0.9, 1.0[",
+      "effectif": 179,
+      "confiance_moyenne": 0.979,
+      "taux_correct": 0.9553
+    }
+  ],
+  "fiabilite_test_apres": [
+    {
+      "tranche": "[0.4, 0.5[",
+      "effectif": 3,
+      "confiance_moyenne": 0.499,
+      "taux_correct": 0.3333
+    },
+    {
+      "tranche": "[0.5, 0.6[",
+      "effectif": 15,
+      "confiance_moyenne": 0.5532,
+      "taux_correct": 0.5333
+    },
+    {
+      "tranche": "[0.6, 0.7[",
+      "effectif": 11,
+      "confiance_moyenne": 0.6443,
+      "taux_correct": 0.6364
+    },
+    {
+      "tranche": "[0.7, 0.8[",
+      "effectif": 15,
+      "confiance_moyenne": 0.7729,
+      "taux_correct": 0.7333
+    },
+    {
+      "tranche": "[0.8, 0.9[",
+      "effectif": 30,
+      "confiance_moyenne": 0.8597,
+      "taux_correct": 0.8333
+    },
+    {
+      "tranche": "[0.9, 1.0[",
+      "effectif": 166,
+      "confiance_moyenne": 0.9765,
+      "taux_correct": 0.9639
+    }
+  ],
+  "evaluation_sur": "test (240 patients)"
+}

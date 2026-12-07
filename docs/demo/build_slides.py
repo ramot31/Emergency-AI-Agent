@@ -187,7 +187,7 @@ def build(output=HERE / "diaporama.pptx"):
         "Actions supposées réussir ; événements scriptés",
         "Salle d'examen gardée pendant toute la prise en charge",
         "Politique de préemption simplifiée",
-        "Données synthétiques, scores non calibrés : aucun usage médical réel",
+        "Données synthétiques ; scores DL calibrés sur la simulation seulement : aucun usage médical réel",
         "Les techniques coopèrent : apprendre, déduire, chercher, planifier, s'adapter",
     ], "Fin à 10:00.")
 
