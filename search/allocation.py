@@ -130,11 +130,38 @@ def explain(unsat: list[tuple[str, str]]) -> list[str]:
 def search_allocation(state: Any, requirements: Mapping[str, Mapping[str, Any]],
                       algorithm: str = "astar"
                       ) -> tuple[dict[str, dict[str, Any]], list[tuple[str, str]]]:
-    """Remplaçant de `stubs.search_allocation` : même signature, recherche optimale (A*)."""
+    """Remplaçant de `stubs.search_allocation` : même signature, recherche optimale (A*).
+
+    Un patient non transmissible au planificateur (sans médecin, ou sans lit alors qu'il en
+    faut un) ne doit rien immobiliser : s'il a reçu des ressources, on le retire (le moins
+    prioritaire d'abord) et on relance la recherche, pour que ses ressources servent aux
+    autres patients. Ses besoins non satisfaits restent signalés."""
     if not requirements:
         return {}, []
-    problem = build_problem(state, requirements)
-    return to_contract(problem, solve(problem, algorithm))
+    remaining = dict(requirements)
+    withdrawn: list[tuple[str, str]] = []
+    order: list[str] = []
+    while True:
+        problem = build_problem(state, remaining)
+        result = solve(problem, algorithm)
+        order = order or [r.pid for r in problem.requirements]
+        alloc, unsat = to_contract(problem, result)
+        blocked = idle_holders(problem, result, alloc)
+        if not blocked:
+            unsat = sorted(withdrawn + unsat, key=lambda pu: order.index(pu[0]))
+            return alloc, unsat
+        pid = blocked[-1]                    # exigences triées par priorité décroissante
+        withdrawn += [(p, need) for p, need in unsat if p == pid]
+        del remaining[pid]
+
+
+def idle_holders(problem: AllocationProblem, result: SearchResult,
+                 alloc: Mapping[str, Any]) -> list[str]:
+    """Patients non transmis au planificateur qui immobilisent pourtant des ressources."""
+    per_patient = assignments_by_patient(problem, result)
+    return [req.pid for req in problem.requirements
+            if req.pid not in alloc
+            and any(per_patient[req.pid][k] for k in ("bed", "doctor", "room", "equipment"))]
 
 
 def search_allocation_ucs(state: Any, requirements: Mapping[str, Mapping[str, Any]]

@@ -1,0 +1,481 @@
+[
+ {
+  "id": "standard",
+  "nom": "Service d'urgences standard",
+  "description": "Trois médecins, trois lits d'urgence, un lit USI : charge normale.",
+  "ressources": {
+   "doctors": [
+    {
+     "id": "D1",
+     "specialty": "Cardiology"
+    },
+    {
+     "id": "D2",
+     "specialty": "General"
+    },
+    {
+     "id": "D3",
+     "specialty": "Pulmonology"
+    }
+   ],
+   "nurses": [
+    {
+     "id": "N1"
+    },
+    {
+     "id": "N2"
+    }
+   ],
+   "beds": [
+    {
+     "id": "E1",
+     "type": "Emergency"
+    },
+    {
+     "id": "E2",
+     "type": "Emergency"
+    },
+    {
+     "id": "E3",
+     "type": "Emergency"
+    },
+    {
+     "id": "ICU1",
+     "type": "ICU"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "R1"
+    },
+    {
+     "id": "R2"
+    }
+   ],
+   "equipment": [
+    {
+     "id": "M1",
+     "kind": "Monitor"
+    }
+   ]
+  },
+  "patients": [
+   "S10",
+   "S04",
+   "S07",
+   "S01"
+  ],
+  "evenements": null
+ },
+ {
+  "id": "penurie",
+  "nom": "Petit centre en pénurie",
+  "description": "Un seul généraliste, un lit d'urgence, pas d'USI : le patient en choc est placé en mode dégradé ou à rediriger.",
+  "ressources": {
+   "doctors": [
+    {
+     "id": "D1",
+     "specialty": "General"
+    }
+   ],
+   "nurses": [
+    {
+     "id": "N1"
+    }
+   ],
+   "beds": [
+    {
+     "id": "E1",
+     "type": "Emergency"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "R1"
+    }
+   ],
+   "equipment": []
+  },
+  "patients": [
+   "S16",
+   "S05",
+   "S08",
+   "S02"
+  ],
+  "evenements": null
+ },
+ {
+  "id": "grand",
+  "nom": "Grand hôpital universitaire",
+  "description": "Six médecins de quatre spécialités, trois lits USI : presque tout le monde est servi avec le bon spécialiste.",
+  "ressources": {
+   "doctors": [
+    {
+     "id": "D1",
+     "specialty": "Cardiology"
+    },
+    {
+     "id": "D2",
+     "specialty": "General"
+    },
+    {
+     "id": "D3",
+     "specialty": "General"
+    },
+    {
+     "id": "D4",
+     "specialty": "Pulmonology"
+    },
+    {
+     "id": "D5",
+     "specialty": "Neurology"
+    },
+    {
+     "id": "D6",
+     "specialty": "Cardiology"
+    }
+   ],
+   "nurses": [
+    {
+     "id": "N1"
+    },
+    {
+     "id": "N2"
+    },
+    {
+     "id": "N3"
+    },
+    {
+     "id": "N4"
+    }
+   ],
+   "beds": [
+    {
+     "id": "E1",
+     "type": "Emergency"
+    },
+    {
+     "id": "E2",
+     "type": "Emergency"
+    },
+    {
+     "id": "E3",
+     "type": "Emergency"
+    },
+    {
+     "id": "E4",
+     "type": "Emergency"
+    },
+    {
+     "id": "E5",
+     "type": "Emergency"
+    },
+    {
+     "id": "ICU1",
+     "type": "ICU"
+    },
+    {
+     "id": "ICU2",
+     "type": "ICU"
+    },
+    {
+     "id": "ICU3",
+     "type": "ICU"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "R1"
+    },
+    {
+     "id": "R2"
+    },
+    {
+     "id": "R3"
+    }
+   ],
+   "equipment": [
+    {
+     "id": "M1",
+     "kind": "Monitor"
+    },
+    {
+     "id": "M2",
+     "kind": "Monitor"
+    },
+    {
+     "id": "M3",
+     "kind": "Monitor"
+    }
+   ]
+  },
+  "patients": [
+   "S16",
+   "S19",
+   "S11",
+   "S13",
+   "S22",
+   "S06",
+   "S09",
+   "S31"
+  ],
+  "evenements": null
+ },
+ {
+  "id": "afflux",
+  "nom": "Afflux massif (crise)",
+  "description": "Deux médecins pour sept patients dont plusieurs critiques : la priorité décide qui est servi, les autres attendent avec une explication.",
+  "ressources": {
+   "doctors": [
+    {
+     "id": "D1",
+     "specialty": "General"
+    },
+    {
+     "id": "D2",
+     "specialty": "Cardiology"
+    }
+   ],
+   "nurses": [
+    {
+     "id": "N1"
+    },
+    {
+     "id": "N2"
+    }
+   ],
+   "beds": [
+    {
+     "id": "E1",
+     "type": "Emergency"
+    },
+    {
+     "id": "E2",
+     "type": "Emergency"
+    },
+    {
+     "id": "ICU1",
+     "type": "ICU"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "R1"
+    }
+   ],
+   "equipment": [
+    {
+     "id": "M1",
+     "kind": "Monitor"
+    }
+   ]
+  },
+  "patients": [
+   "S28",
+   "S17",
+   "S12",
+   "S14",
+   "S04",
+   "S03",
+   "S07"
+  ],
+  "evenements": null
+ },
+ {
+  "id": "panne_usi",
+  "nom": "Panne de l'USI en plein plan",
+  "description": "Après deux actions, ICU1 tombe en panne et un patient critique arrive : l'agent abandonne le plan et replanifie.",
+  "ressources": {
+   "doctors": [
+    {
+     "id": "D1",
+     "specialty": "Cardiology"
+    },
+    {
+     "id": "D2",
+     "specialty": "General"
+    },
+    {
+     "id": "D3",
+     "specialty": "Pulmonology"
+    }
+   ],
+   "nurses": [
+    {
+     "id": "N1"
+    },
+    {
+     "id": "N2"
+    }
+   ],
+   "beds": [
+    {
+     "id": "E1",
+     "type": "Emergency"
+    },
+    {
+     "id": "E2",
+     "type": "Emergency"
+    },
+    {
+     "id": "E3",
+     "type": "Emergency"
+    },
+    {
+     "id": "ICU1",
+     "type": "ICU"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "R1"
+    },
+    {
+     "id": "R2"
+    }
+   ],
+   "equipment": [
+    {
+     "id": "M1",
+     "kind": "Monitor"
+    }
+   ]
+  },
+  "patients": [
+   "S18",
+   "S05",
+   "S01"
+  ],
+  "evenements": {
+   "apres": 2,
+   "liste": [
+    {
+     "type": "resource_unavailable",
+     "id": "ICU1"
+    },
+    {
+     "type": "new_patient",
+     "patient": {
+      "id": "S29",
+      "age": 58,
+      "heart_rate": 125,
+      "systolic_bp": 85,
+      "spo2": 86,
+      "temperature": 37.9,
+      "resp_rate": 26,
+      "symptoms": [
+       "ChestPain"
+      ],
+      "history": [
+       {
+        "hr": 85,
+        "bp": 128,
+        "spo2": 98
+       },
+       {
+        "hr": 100,
+        "bp": 114,
+        "spo2": 94
+       },
+       {
+        "hr": 114,
+        "bp": 101,
+        "spo2": 90
+       },
+       {
+        "hr": 125,
+        "bp": 85,
+        "spo2": 86
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "surveillance",
+  "nom": "Détérioration sous surveillance",
+  "description": "Un patient aux constantes limites se dégrade mesure après mesure : le DL relève le risque, les besoins changent, nouveau plan.",
+  "ressources": {
+   "doctors": [
+    {
+     "id": "D1",
+     "specialty": "Cardiology"
+    },
+    {
+     "id": "D2",
+     "specialty": "General"
+    },
+    {
+     "id": "D3",
+     "specialty": "Pulmonology"
+    }
+   ],
+   "nurses": [
+    {
+     "id": "N1"
+    },
+    {
+     "id": "N2"
+    }
+   ],
+   "beds": [
+    {
+     "id": "E1",
+     "type": "Emergency"
+    },
+    {
+     "id": "E2",
+     "type": "Emergency"
+    },
+    {
+     "id": "E3",
+     "type": "Emergency"
+    },
+    {
+     "id": "ICU1",
+     "type": "ICU"
+    }
+   ],
+   "rooms": [
+    {
+     "id": "R1"
+    },
+    {
+     "id": "R2"
+    }
+   ],
+   "equipment": [
+    {
+     "id": "M1",
+     "kind": "Monitor"
+    }
+   ]
+  },
+  "patients": [
+   "S25",
+   "S06",
+   "S08"
+  ],
+  "evenements": {
+   "apres": null,
+   "liste": [
+    {
+     "type": "new_measurement",
+     "patient": "S25",
+     "hr": 112,
+     "bp": 86,
+     "spo2": 89
+    },
+    {
+     "type": "new_measurement",
+     "patient": "S25",
+     "hr": 124,
+     "bp": 80,
+     "spo2": 86
+    }
+   ]
+  }
+ }
+]

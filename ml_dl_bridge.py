@@ -77,6 +77,27 @@ def _passes_threshold(source: str, level: str, prob: float, t: BridgeThresholds)
     return False
 
 
+def reached_level(source: str, level: str, prob: float, t: BridgeThresholds) -> str | None:
+    """Niveau le plus élevé, au plus `level`, dont le seuil est atteint par `prob` (None : aucun).
+
+    Un niveau sous son propre seuil descend d'un cran au lieu de ne rien produire : sinon
+    `Critical(0.78)` donnerait moins que `High(0.78)`, une prédiction plus alarmante menant
+    à un risque plus faible.
+    """
+    rank = LEVEL_RANK.get(level, 0)
+    for name in ("Critical", "High", "Medium"):
+        if LEVEL_RANK[name] <= rank and _passes_threshold(source, name, prob, t):
+            return name
+    return None
+
+
+def _step_down_line(pid: str, level: str, prob: float, reached: str | None) -> str | None:
+    if reached is None or reached == level:
+        return None
+    return (f"[BRIDGE_STEP_DOWN] {pid} : {level}({prob:.2f}) sous le seuil de {level}, "
+            f"niveau retenu {reached} (seuil atteint)")
+
+
 def moderate_ml_only_level(ml_level: str, rule_level: str | None) -> str:
     """ML High seul devient Medium provisoire, sans abaisser Critical ou les règles."""
     if ml_level == "High" and rule_level is None:
@@ -215,9 +236,13 @@ def apply_ml_dl_bridge(
                     derived.add(conflict_fact)
                 trace.append(f"[BRIDGE_CONFLICT] {decision.reason}")
 
-                pred = LEVEL_TO_PREDICATE.get(decision.chosen_level)
                 eff_src = "DL" if decision.chosen_source == "DL" else "ML"
-                if pred and _passes_threshold(eff_src, decision.chosen_level, decision.chosen_prob, t):
+                level = reached_level(eff_src, decision.chosen_level, decision.chosen_prob, t)
+                step = _step_down_line(pid, decision.chosen_level, decision.chosen_prob, level)
+                if step:
+                    trace.append(step)
+                pred = LEVEL_TO_PREDICATE.get(level) if level else None
+                if pred:
                     out_fact = (pred, pid)
                     j = Justification(
                         rule_id="BRIDGE_ML_DL",
@@ -230,11 +255,14 @@ def apply_ml_dl_bridge(
                         trace.append(j.format_line(out_fact))
             else:
                 # Accord ML et DL
-                pred = LEVEL_TO_PREDICATE.get(dl_lvl)
-                if pred and (
-                    _passes_threshold("DL", dl_lvl, dl_p, t)
-                    or _passes_threshold("ML", ml_lvl, ml_p, t)
-                ):
+                reached = [lvl for lvl in (reached_level("DL", dl_lvl, dl_p, t),
+                                           reached_level("ML", ml_lvl, ml_p, t)) if lvl]
+                level = max(reached, key=LEVEL_RANK.__getitem__, default=None)
+                step = _step_down_line(pid, dl_lvl, max(dl_p, ml_p), level)
+                if step:
+                    trace.append(step)
+                pred = LEVEL_TO_PREDICATE.get(level) if level else None
+                if pred:
                     out_fact = (pred, pid)
                     j = Justification(
                         rule_id="BRIDGE_AGREE",
@@ -251,11 +279,16 @@ def apply_ml_dl_bridge(
             src_name, fact = ("DL", dl_fact) if dl_fact is not None else ("ML", ml_fact)
             assert fact is not None
             _, _, lvl, prob = fact
-            accepted = _passes_threshold(src_name, lvl, prob, t)
+            reached = reached_level(src_name, lvl, prob, t)
+            accepted = reached is not None
             rule_level = next((name for name in ("Critical", "High", "Medium")
                                if (LEVEL_TO_PREDICATE[name], pid) in rule_facts), None)
-            effective_level = moderate_ml_only_level(lvl, rule_level) if src_name == "ML" and accepted else lvl
-            pred = LEVEL_TO_PREDICATE.get(effective_level)
+            effective_level = (moderate_ml_only_level(reached, rule_level)
+                               if src_name == "ML" and accepted else reached)
+            step = _step_down_line(pid, lvl, prob, reached)
+            if step:
+                trace.append(step)
+            pred = LEVEL_TO_PREDICATE.get(effective_level) if effective_level else None
             if pred and accepted:
                 out_fact = (pred, pid)
                 j = Justification(
@@ -263,7 +296,7 @@ def apply_ml_dl_bridge(
                     premises=(fact,),
                     substitution_str=f"{{p/{pid}}}",
                     note=(f"score={prob:.2f}" + (" ; High ML sans corroboration logique : Medium provisoire"
-                                                 if effective_level != lvl else "")),
+                                                 if effective_level != reached else "")),
                 )
                 if kb.add_derived_fact(out_fact, j):
                     derived.add(out_fact)

@@ -32,7 +32,6 @@ ASSIGN_COST = 1.0                 # coût d'usage d'une ressource (efficacité)
 ALT_SPECIALTY_FACTOR = 0.25       # médecin d'une spécialité acceptable mais non principale
 WRONG_SPECIALTY_FACTOR = 0.5      # médecin hors des spécialités requises
 ICU_FALLBACK_FACTOR = 0.5         # patient USI placé faute de mieux en lit d'urgence
-ICU_MISUSE_PENALTY = 15.0         # lit USI (rare) donné à un patient sans besoin USI
 SPECIALIST_MISUSE_PENALTY = 2.0   # spécialiste donné à un patient sans besoin de spécialité
 FIFO_EPSILON = 0.01               # départage : à priorité égale, le plus ancien d'abord
 
@@ -217,6 +216,8 @@ class AllocationProblem:
                 continue
             if slot.kind == "equipment" and res.attr != slot.req.equipment:
                 continue                          # seul le type d'équipement requis convient
+            if slot.kind == "bed" and res.attr == ICU and slot.req.bed_type != ICU:
+                continue                          # USI réservée aux besoins USI (ReserveICUBed exige CriticalRisk)
             seen.add(res.symmetry_class)
             out.append(self.step_action(slot, res))
         return out
@@ -229,10 +230,8 @@ class AllocationProblem:
             return Action("AssignEquipment", pid, res.rid, ASSIGN_COST)
         if slot.kind == "doctor":
             return self._doctor_action(slot, res)
-        if res.attr == ICU:
-            if req.bed_type == ICU:
-                return Action("ReserveICU", pid, res.rid, ASSIGN_COST)
-            return Action("ReserveICU", pid, res.rid, ASSIGN_COST + ICU_MISUSE_PENALTY, "misuse")
+        if res.attr == ICU:                       # seulement proposé aux besoins USI (voir _options)
+            return Action("ReserveICU", pid, res.rid, ASSIGN_COST)
         if req.bed_type == ICU:
             cost = ASSIGN_COST + self._penalty(slot, ICU_FALLBACK_FACTOR)
             return Action("AssignBed", pid, res.rid, cost, "degraded")

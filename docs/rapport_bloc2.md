@@ -86,6 +86,7 @@ Implémentation de l'algorithme de Robinson gérant `Var`, constantes typées (`
 Lorsque `ML_Risk` et `DL_Risk` divergent pour un même patient, un fait `ResourceConflictMLDL(p)` est tracé et la règle suivante s'applique :
 1. Si la confiance DL atteint `dl_priority_threshold` (`0.80`), le **DL prime** (car il exploite l'évolution temporelle), sauf garde-fou de précaution si ML prédit un niveau strictement supérieur avec probabilité `>= 0.85`.
 2. Si la confiance DL est inférieure à `0.80`, on applique le **principe de précaution** en retenant le niveau de gravité le plus élevé entre ML et DL.
+3. Dans tous les cas (conflit, accord ou un seul modèle), un niveau dont la probabilité n'atteint pas son propre seuil **descend au niveau le plus élevé dont le seuil est atteint** (`reached_level`, trace `[BRIDGE_STEP_DOWN]`) : `Critical(0.78)` donne `HighRisk` (0.78 ≥ 0.75) au lieu de ne rien produire. Une prédiction plus alarmante ne mène ainsi jamais à un risque plus faible ; sous `0.60`, rien n'est dérivé (`tests/test_ml_dl_bridge.py`).
 
 ---
 

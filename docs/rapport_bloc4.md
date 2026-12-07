@@ -44,7 +44,7 @@ dérivé par la KB, par exemple `ModerateRisk(P2)` pour une fièvre, reste ainsi
 | `Wait` (exigence non satisfaite) | w × poids du créneau (lit 1, médecin 1, salle 0,5, équipement 0,5) |
 | Patient USI placé en lit d'urgence | 1 + 0,5 × w |
 | Médecin d'une spécialité acceptable / hors spécialité | 1 + 0,25 × w / 1 + 0,5 × w |
-| Lit USI donné à un patient sans besoin USI | 1 + 15 |
+| Lit USI donné à un patient sans besoin USI | interdit (non proposé : `ReserveICUBed` exige `CriticalRisk`) |
 | Spécialiste donné à un patient sans besoin | 1 + 2 |
 | Départage FIFO | + 0,01 × ancienneté sur chaque pénalité |
 

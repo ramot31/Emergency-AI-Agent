@@ -1,0 +1,1024 @@
+[
+ {
+  "profil": "stable",
+  "description": "Constantes normales, consultation simple",
+  "patient": {
+   "id": "S01",
+   "age": 68,
+   "heart_rate": 68,
+   "systolic_bp": 122,
+   "spo2": 96,
+   "temperature": 37.0,
+   "resp_rate": 18,
+   "symptoms": [],
+   "history": [
+    {
+     "hr": 68,
+     "bp": 122,
+     "spo2": 96
+    },
+    {
+     "hr": 68,
+     "bp": 122,
+     "spo2": 96
+    }
+   ]
+  }
+ },
+ {
+  "profil": "stable",
+  "description": "Constantes normales, consultation simple",
+  "patient": {
+   "id": "S02",
+   "age": 57,
+   "heart_rate": 88,
+   "systolic_bp": 127,
+   "spo2": 99,
+   "temperature": 36.6,
+   "resp_rate": 14,
+   "symptoms": [],
+   "history": [
+    {
+     "hr": 88,
+     "bp": 127,
+     "spo2": 99
+    }
+   ]
+  }
+ },
+ {
+  "profil": "stable",
+  "description": "Constantes normales, consultation simple",
+  "patient": {
+   "id": "S03",
+   "age": 43,
+   "heart_rate": 68,
+   "systolic_bp": 126,
+   "spo2": 96,
+   "temperature": 36.7,
+   "resp_rate": 14,
+   "symptoms": [
+    "Nausea"
+   ],
+   "history": [
+    {
+     "hr": 68,
+     "bp": 126,
+     "spo2": 96
+    }
+   ]
+  }
+ },
+ {
+  "profil": "fievre",
+  "description": "Fièvre isolée : au moins risque modéré",
+  "patient": {
+   "id": "S04",
+   "age": 53,
+   "heart_rate": 98,
+   "systolic_bp": 122,
+   "spo2": 95,
+   "temperature": 38.9,
+   "resp_rate": 16,
+   "symptoms": [
+    "Fever",
+    "Headache"
+   ],
+   "history": [
+    {
+     "hr": 98,
+     "bp": 122,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "fievre",
+  "description": "Fièvre isolée : au moins risque modéré",
+  "patient": {
+   "id": "S05",
+   "age": 63,
+   "heart_rate": 93,
+   "systolic_bp": 114,
+   "spo2": 97,
+   "temperature": 38.7,
+   "resp_rate": 17,
+   "symptoms": [
+    "Fever"
+   ],
+   "history": [
+    {
+     "hr": 93,
+     "bp": 114,
+     "spo2": 97
+    }
+   ]
+  }
+ },
+ {
+  "profil": "fievre",
+  "description": "Fièvre isolée : au moins risque modéré",
+  "patient": {
+   "id": "S06",
+   "age": 45,
+   "heart_rate": 92,
+   "systolic_bp": 112,
+   "spo2": 98,
+   "temperature": 38.9,
+   "resp_rate": 20,
+   "symptoms": [
+    "Fever",
+    "Headache"
+   ],
+   "history": [
+    {
+     "hr": 92,
+     "bp": 112,
+     "spo2": 98
+    }
+   ]
+  }
+ },
+ {
+  "profil": "abdominal",
+  "description": "Douleur abdominale, constantes normales : généraliste",
+  "patient": {
+   "id": "S07",
+   "age": 54,
+   "heart_rate": 89,
+   "systolic_bp": 130,
+   "spo2": 99,
+   "temperature": 37.4,
+   "resp_rate": 15,
+   "symptoms": [
+    "AbdominalPain",
+    "Nausea"
+   ],
+   "history": [
+    {
+     "hr": 89,
+     "bp": 130,
+     "spo2": 99
+    }
+   ]
+  }
+ },
+ {
+  "profil": "abdominal",
+  "description": "Douleur abdominale, constantes normales : généraliste",
+  "patient": {
+   "id": "S08",
+   "age": 26,
+   "heart_rate": 86,
+   "systolic_bp": 131,
+   "spo2": 96,
+   "temperature": 37.3,
+   "resp_rate": 17,
+   "symptoms": [
+    "AbdominalPain"
+   ],
+   "history": [
+    {
+     "hr": 86,
+     "bp": 131,
+     "spo2": 96
+    }
+   ]
+  }
+ },
+ {
+  "profil": "abdominal",
+  "description": "Douleur abdominale, constantes normales : généraliste",
+  "patient": {
+   "id": "S09",
+   "age": 48,
+   "heart_rate": 86,
+   "systolic_bp": 118,
+   "spo2": 99,
+   "temperature": 37.4,
+   "resp_rate": 18,
+   "symptoms": [
+    "AbdominalPain",
+    "Nausea"
+   ],
+   "history": [
+    {
+     "hr": 86,
+     "bp": 118,
+     "spo2": 99
+    }
+   ]
+  }
+ },
+ {
+  "profil": "thoracique",
+  "description": "Douleur thoracique + hypotension : risque élevé, cardiologue",
+  "patient": {
+   "id": "S10",
+   "age": 75,
+   "heart_rate": 105,
+   "systolic_bp": 89,
+   "spo2": 96,
+   "temperature": 37.4,
+   "resp_rate": 19,
+   "symptoms": [
+    "ChestPain"
+   ],
+   "history": [
+    {
+     "hr": 93,
+     "bp": 103,
+     "spo2": 98
+    },
+    {
+     "hr": 101,
+     "bp": 98,
+     "spo2": 97
+    },
+    {
+     "hr": 105,
+     "bp": 89,
+     "spo2": 96
+    }
+   ]
+  }
+ },
+ {
+  "profil": "thoracique",
+  "description": "Douleur thoracique + hypotension : risque élevé, cardiologue",
+  "patient": {
+   "id": "S11",
+   "age": 54,
+   "heart_rate": 115,
+   "systolic_bp": 85,
+   "spo2": 95,
+   "temperature": 37.3,
+   "resp_rate": 20,
+   "symptoms": [
+    "ChestPain"
+   ],
+   "history": [
+    {
+     "hr": 103,
+     "bp": 93,
+     "spo2": 97
+    },
+    {
+     "hr": 115,
+     "bp": 85,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "thoracique",
+  "description": "Douleur thoracique + hypotension : risque élevé, cardiologue",
+  "patient": {
+   "id": "S12",
+   "age": 76,
+   "heart_rate": 116,
+   "systolic_bp": 89,
+   "spo2": 95,
+   "temperature": 37.4,
+   "resp_rate": 20,
+   "symptoms": [
+    "ChestPain"
+   ],
+   "history": [
+    {
+     "hr": 105,
+     "bp": 101,
+     "spo2": 97
+    },
+    {
+     "hr": 111,
+     "bp": 97,
+     "spo2": 96
+    },
+    {
+     "hr": 116,
+     "bp": 89,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "dyspnee",
+  "description": "Dyspnée + hypoxie + tachypnée : pneumologue",
+  "patient": {
+   "id": "S13",
+   "age": 64,
+   "heart_rate": 101,
+   "systolic_bp": 114,
+   "spo2": 90,
+   "temperature": 37.7,
+   "resp_rate": 24,
+   "symptoms": [
+    "ShortnessOfBreath"
+   ],
+   "history": [
+    {
+     "hr": 101,
+     "bp": 114,
+     "spo2": 90
+    }
+   ]
+  }
+ },
+ {
+  "profil": "dyspnee",
+  "description": "Dyspnée + hypoxie + tachypnée : pneumologue",
+  "patient": {
+   "id": "S14",
+   "age": 63,
+   "heart_rate": 114,
+   "systolic_bp": 121,
+   "spo2": 90,
+   "temperature": 37.7,
+   "resp_rate": 25,
+   "symptoms": [
+    "ShortnessOfBreath"
+   ],
+   "history": [
+    {
+     "hr": 114,
+     "bp": 121,
+     "spo2": 90
+    }
+   ]
+  }
+ },
+ {
+  "profil": "dyspnee",
+  "description": "Dyspnée + hypoxie + tachypnée : pneumologue",
+  "patient": {
+   "id": "S15",
+   "age": 76,
+   "heart_rate": 113,
+   "systolic_bp": 120,
+   "spo2": 88,
+   "temperature": 37.1,
+   "resp_rate": 27,
+   "symptoms": [
+    "ShortnessOfBreath"
+   ],
+   "history": [
+    {
+     "hr": 113,
+     "bp": 120,
+     "spo2": 88
+    }
+   ]
+  }
+ },
+ {
+  "profil": "choc",
+  "description": "Hypotension + hypoxie sévère qui s'aggravent : critique, USI",
+  "patient": {
+   "id": "S16",
+   "age": 77,
+   "heart_rate": 129,
+   "systolic_bp": 75,
+   "spo2": 83,
+   "temperature": 37.9,
+   "resp_rate": 25,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 104,
+     "bp": 105,
+     "spo2": 91
+    },
+    {
+     "hr": 110,
+     "bp": 98,
+     "spo2": 89
+    },
+    {
+     "hr": 115,
+     "bp": 91,
+     "spo2": 88
+    },
+    {
+     "hr": 117,
+     "bp": 85,
+     "spo2": 86
+    },
+    {
+     "hr": 125,
+     "bp": 83,
+     "spo2": 85
+    },
+    {
+     "hr": 129,
+     "bp": 75,
+     "spo2": 83
+    }
+   ]
+  }
+ },
+ {
+  "profil": "choc",
+  "description": "Hypotension + hypoxie sévère qui s'aggravent : critique, USI",
+  "patient": {
+   "id": "S17",
+   "age": 68,
+   "heart_rate": 137,
+   "systolic_bp": 86,
+   "spo2": 83,
+   "temperature": 37.3,
+   "resp_rate": 29,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 112,
+     "bp": 116,
+     "spo2": 91
+    },
+    {
+     "hr": 118,
+     "bp": 108,
+     "spo2": 88
+    },
+    {
+     "hr": 127,
+     "bp": 98,
+     "spo2": 86
+    },
+    {
+     "hr": 137,
+     "bp": 86,
+     "spo2": 83
+    }
+   ]
+  }
+ },
+ {
+  "profil": "choc",
+  "description": "Hypotension + hypoxie sévère qui s'aggravent : critique, USI",
+  "patient": {
+   "id": "S18",
+   "age": 64,
+   "heart_rate": 122,
+   "systolic_bp": 74,
+   "spo2": 84,
+   "temperature": 37.9,
+   "resp_rate": 32,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 97,
+     "bp": 104,
+     "spo2": 92
+    },
+    {
+     "hr": 104,
+     "bp": 100,
+     "spo2": 90
+    },
+    {
+     "hr": 108,
+     "bp": 91,
+     "spo2": 89
+    },
+    {
+     "hr": 114,
+     "bp": 85,
+     "spo2": 87
+    },
+    {
+     "hr": 118,
+     "bp": 82,
+     "spo2": 86
+    },
+    {
+     "hr": 122,
+     "bp": 74,
+     "spo2": 84
+    }
+   ]
+  }
+ },
+ {
+  "profil": "confusion",
+  "description": "Confusion + hypotension : critique, neurologue",
+  "patient": {
+   "id": "S19",
+   "age": 86,
+   "heart_rate": 104,
+   "systolic_bp": 77,
+   "spo2": 94,
+   "temperature": 36.7,
+   "resp_rate": 20,
+   "symptoms": [
+    "Confusion"
+   ],
+   "history": [
+    {
+     "hr": 104,
+     "bp": 77,
+     "spo2": 94
+    }
+   ]
+  }
+ },
+ {
+  "profil": "confusion",
+  "description": "Confusion + hypotension : critique, neurologue",
+  "patient": {
+   "id": "S20",
+   "age": 74,
+   "heart_rate": 120,
+   "systolic_bp": 88,
+   "spo2": 95,
+   "temperature": 37.3,
+   "resp_rate": 24,
+   "symptoms": [
+    "Confusion"
+   ],
+   "history": [
+    {
+     "hr": 120,
+     "bp": 88,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "confusion",
+  "description": "Confusion + hypotension : critique, neurologue",
+  "patient": {
+   "id": "S21",
+   "age": 90,
+   "heart_rate": 120,
+   "systolic_bp": 78,
+   "spo2": 95,
+   "temperature": 36.8,
+   "resp_rate": 18,
+   "symptoms": [
+    "Confusion"
+   ],
+   "history": [
+    {
+     "hr": 120,
+     "bp": 78,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "age_fievre",
+  "description": "Patient âgé, fébrile et hypoxique : risque élevé",
+  "patient": {
+   "id": "S22",
+   "age": 73,
+   "heart_rate": 93,
+   "systolic_bp": 117,
+   "spo2": 88,
+   "temperature": 39.4,
+   "resp_rate": 25,
+   "symptoms": [
+    "Fever",
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 93,
+     "bp": 117,
+     "spo2": 88
+    }
+   ]
+  }
+ },
+ {
+  "profil": "age_fievre",
+  "description": "Patient âgé, fébrile et hypoxique : risque élevé",
+  "patient": {
+   "id": "S23",
+   "age": 88,
+   "heart_rate": 101,
+   "systolic_bp": 105,
+   "spo2": 88,
+   "temperature": 39.0,
+   "resp_rate": 25,
+   "symptoms": [
+    "Fever",
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 101,
+     "bp": 105,
+     "spo2": 88
+    }
+   ]
+  }
+ },
+ {
+  "profil": "age_fievre",
+  "description": "Patient âgé, fébrile et hypoxique : risque élevé",
+  "patient": {
+   "id": "S24",
+   "age": 75,
+   "heart_rate": 99,
+   "systolic_bp": 119,
+   "spo2": 90,
+   "temperature": 39.0,
+   "resp_rate": 23,
+   "symptoms": [
+    "Fever",
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 99,
+     "bp": 119,
+     "spo2": 90
+    }
+   ]
+  }
+ },
+ {
+  "profil": "declin_lent",
+  "description": "Constantes à la limite mais en baisse continue : seul le DL le voit",
+  "patient": {
+   "id": "S25",
+   "age": 51,
+   "heart_rate": 100,
+   "systolic_bp": 95,
+   "spo2": 92,
+   "temperature": 36.6,
+   "resp_rate": 20,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 72,
+     "bp": 131,
+     "spo2": 99
+    },
+    {
+     "hr": 79,
+     "bp": 126,
+     "spo2": 98
+    },
+    {
+     "hr": 82,
+     "bp": 115,
+     "spo2": 96
+    },
+    {
+     "hr": 91,
+     "bp": 110,
+     "spo2": 95
+    },
+    {
+     "hr": 92,
+     "bp": 101,
+     "spo2": 93
+    },
+    {
+     "hr": 100,
+     "bp": 95,
+     "spo2": 92
+    }
+   ]
+  }
+ },
+ {
+  "profil": "declin_lent",
+  "description": "Constantes à la limite mais en baisse continue : seul le DL le voit",
+  "patient": {
+   "id": "S26",
+   "age": 64,
+   "heart_rate": 96,
+   "systolic_bp": 94,
+   "spo2": 94,
+   "temperature": 36.9,
+   "resp_rate": 20,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 73,
+     "bp": 135,
+     "spo2": 98
+    },
+    {
+     "hr": 81,
+     "bp": 124,
+     "spo2": 97
+    },
+    {
+     "hr": 86,
+     "bp": 113,
+     "spo2": 96
+    },
+    {
+     "hr": 89,
+     "bp": 103,
+     "spo2": 95
+    },
+    {
+     "hr": 96,
+     "bp": 94,
+     "spo2": 94
+    }
+   ]
+  }
+ },
+ {
+  "profil": "declin_lent",
+  "description": "Constantes à la limite mais en baisse continue : seul le DL le voit",
+  "patient": {
+   "id": "S27",
+   "age": 51,
+   "heart_rate": 99,
+   "systolic_bp": 91,
+   "spo2": 93,
+   "temperature": 36.9,
+   "resp_rate": 19,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 74,
+     "bp": 130,
+     "spo2": 99
+    },
+    {
+     "hr": 80,
+     "bp": 121,
+     "spo2": 98
+    },
+    {
+     "hr": 87,
+     "bp": 111,
+     "spo2": 96
+    },
+    {
+     "hr": 93,
+     "bp": 102,
+     "spo2": 94
+    },
+    {
+     "hr": 99,
+     "bp": 91,
+     "spo2": 93
+    }
+   ]
+  }
+ },
+ {
+  "profil": "declin_rapide",
+  "description": "Détérioration rapide sur plusieurs mesures : critique",
+  "patient": {
+   "id": "S28",
+   "age": 71,
+   "heart_rate": 139,
+   "systolic_bp": 81,
+   "spo2": 89,
+   "temperature": 37.8,
+   "resp_rate": 24,
+   "symptoms": [
+    "ChestPain"
+   ],
+   "history": [
+    {
+     "hr": 88,
+     "bp": 124,
+     "spo2": 96
+    },
+    {
+     "hr": 103,
+     "bp": 108,
+     "spo2": 94
+    },
+    {
+     "hr": 123,
+     "bp": 95,
+     "spo2": 91
+    },
+    {
+     "hr": 139,
+     "bp": 81,
+     "spo2": 89
+    }
+   ]
+  }
+ },
+ {
+  "profil": "declin_rapide",
+  "description": "Détérioration rapide sur plusieurs mesures : critique",
+  "patient": {
+   "id": "S29",
+   "age": 58,
+   "heart_rate": 125,
+   "systolic_bp": 85,
+   "spo2": 86,
+   "temperature": 37.9,
+   "resp_rate": 26,
+   "symptoms": [
+    "ChestPain"
+   ],
+   "history": [
+    {
+     "hr": 85,
+     "bp": 128,
+     "spo2": 98
+    },
+    {
+     "hr": 100,
+     "bp": 114,
+     "spo2": 94
+    },
+    {
+     "hr": 114,
+     "bp": 101,
+     "spo2": 90
+    },
+    {
+     "hr": 125,
+     "bp": 85,
+     "spo2": 86
+    }
+   ]
+  }
+ },
+ {
+  "profil": "declin_rapide",
+  "description": "Détérioration rapide sur plusieurs mesures : critique",
+  "patient": {
+   "id": "S30",
+   "age": 65,
+   "heart_rate": 129,
+   "systolic_bp": 81,
+   "spo2": 87,
+   "temperature": 37.4,
+   "resp_rate": 23,
+   "symptoms": [
+    "ChestPain"
+   ],
+   "history": [
+    {
+     "hr": 81,
+     "bp": 126,
+     "spo2": 96
+    },
+    {
+     "hr": 97,
+     "bp": 110,
+     "spo2": 93
+    },
+    {
+     "hr": 111,
+     "bp": 98,
+     "spo2": 90
+    },
+    {
+     "hr": 129,
+     "bp": 81,
+     "spo2": 87
+    }
+   ]
+  }
+ },
+ {
+  "profil": "amelioration",
+  "description": "Constantes qui s'améliorent après un épisode aigu",
+  "patient": {
+   "id": "S31",
+   "age": 30,
+   "heart_rate": 86,
+   "systolic_bp": 120,
+   "spo2": 95,
+   "temperature": 36.6,
+   "resp_rate": 15,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 116,
+     "bp": 92,
+     "spo2": 89
+    },
+    {
+     "hr": 108,
+     "bp": 97,
+     "spo2": 90
+    },
+    {
+     "hr": 99,
+     "bp": 107,
+     "spo2": 92
+    },
+    {
+     "hr": 94,
+     "bp": 114,
+     "spo2": 94
+    },
+    {
+     "hr": 86,
+     "bp": 120,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "amelioration",
+  "description": "Constantes qui s'améliorent après un épisode aigu",
+  "patient": {
+   "id": "S32",
+   "age": 59,
+   "heart_rate": 82,
+   "systolic_bp": 119,
+   "spo2": 95,
+   "temperature": 37.1,
+   "resp_rate": 19,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 112,
+     "bp": 91,
+     "spo2": 89
+    },
+    {
+     "hr": 104,
+     "bp": 102,
+     "spo2": 91
+    },
+    {
+     "hr": 92,
+     "bp": 110,
+     "spo2": 93
+    },
+    {
+     "hr": 82,
+     "bp": 119,
+     "spo2": 95
+    }
+   ]
+  }
+ },
+ {
+  "profil": "amelioration",
+  "description": "Constantes qui s'améliorent après un épisode aigu",
+  "patient": {
+   "id": "S33",
+   "age": 73,
+   "heart_rate": 91,
+   "systolic_bp": 115,
+   "spo2": 96,
+   "temperature": 36.9,
+   "resp_rate": 18,
+   "symptoms": [
+    "Weakness"
+   ],
+   "history": [
+    {
+     "hr": 121,
+     "bp": 87,
+     "spo2": 90
+    },
+    {
+     "hr": 116,
+     "bp": 93,
+     "spo2": 92
+    },
+    {
+     "hr": 108,
+     "bp": 102,
+     "spo2": 93
+    },
+    {
+     "hr": 99,
+     "bp": 106,
+     "spo2": 94
+    },
+    {
+     "hr": 91,
+     "bp": 115,
+     "spo2": 96
+    }
+   ]
+  }
+ }
+]

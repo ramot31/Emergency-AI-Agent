@@ -59,6 +59,7 @@ class DynamicAgent(Agent):
         self.allocation: dict[str, dict] = {}
         self.unsatisfied: list[tuple[str, str]] = []
         self.planned_signature: dict[str, tuple] = {}
+        self.reopened: set[str] = set()            # prises en charge remises en jeu ce cycle
         self.planning: PlanningResult | None = None
         self.validation = None
         self.conclusions: set[tuple] = set()
@@ -218,6 +219,7 @@ class DynamicAgent(Agent):
                 keepers.append(pid)
         if keepers:
             self.log("STABLE", "prises en charge conservées : " + ", ".join(keepers))
+        self.reopened = needy                    # mis à jour par la préemption ci-dessous
         if not needy:
             return {}, []
         while True:
@@ -269,7 +271,8 @@ class DynamicAgent(Agent):
         self.known |= {("NoBedRequired", p) for p, a in self.allocation.items() if not a["bed"]}
         self.planning = build_plan(
             self.state, self.allocation, knowledge=self.known, progress=self.progress,
-            priorities={p: r["priority"] for p, r in self.requirements.items()})
+            priorities={p: r["priority"] for p, r in self.requirements.items()},
+            reopened=self.reopened)
         self.actions, self.plan = self.planning.actions, self.planning.plan
         self.plan_version, self.step = self.state.version, 0
         for pid in self.allocation:

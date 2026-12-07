@@ -5,3 +5,5 @@
 torch
 # Uniquement pour reconstruire le diaporama (installe aussi Pillow, utilisé pour les captures)
 python-pptx==1.0.2
+# Interface web (app.py)
+streamlit>=1.50

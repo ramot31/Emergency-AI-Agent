@@ -139,9 +139,12 @@ réserver ICU1, réévaluer, transférer et relancer la surveillance.
 - Les actions sont supposées réussir et être déterministes.
 - La salle d'examen reste affectée pendant toute la prise en charge, comme dans
   l'allocation : P2 doit donc différer son examen.
-- Le Bloc 4 peut proposer le lit USI à un patient de priorité 2 s'il n'y a plus de lit
-  d'urgence (pénalité 15 inférieure au coût d'attente 20). Le planificateur le refuse, car
-  `ReserveICUBed` exige `CriticalRisk` ; le patient reste en attente avec une explication.
+- Le Bloc 4 ne propose plus le lit USI à un patient non critique : `ReserveICUBed` exige
+  `CriticalRisk`, et une allocation que le planificateur refuse faisait perdre le médecin
+  associé. Un patient non transmissible (sans médecin, ou sans lit requis) est retiré de la
+  recherche, relancée pour que ses ressources servent aux autres ; un patient remis en jeu
+  et absent de la nouvelle allocation libère ses ressources (`obsolete_assignments`).
+  Vérifié par `tests/test_dispatch_coherence.py`.
 - Sans connaissances fournies (signature du stub `make_plan(state, allocation)`), le
   planificateur se fie aux indicateurs `icu` et `urgent` de l'allocation. L'agent dynamique
   lui transmet les conclusions réelles de la KB.

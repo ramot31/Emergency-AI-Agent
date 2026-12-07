@@ -138,18 +138,20 @@ def explain_blocking(start: frozenset, candidates: list[A.Action]) -> str:
             + ", ".join(fact_str(f) for f in first.missing(reached)))
 
 
-def obsolete_assignments(state: Any, allocation: Mapping[str, Mapping[str, Any]]
-                         ) -> list[tuple[str, str]]:
-    """Affectations actuelles à libérer avant d'atteindre l'allocation."""
+def obsolete_assignments(state: Any, allocation: Mapping[str, Mapping[str, Any]],
+                         reopened: Iterable[str] = ()) -> list[tuple[str, str]]:
+    """Affectations actuelles à libérer avant d'atteindre l'allocation. `reopened` : patients
+    dont la prise en charge a été remise en jeu ; absents de l'allocation, ils ne gardent rien."""
     wanted = {rid: pid for pid, a in allocation.items()
               for rid in (a.get("doctor"), a.get("bed"), a.get("room"), a.get("equipment")) if rid}
+    dropped = set(reopened) - set(allocation)
     out: list[tuple[str, str]] = []
     for pid, held in state.assignments.items():
         for kind, rid in held.items():
             replaced = pid in allocation and allocation[pid].get(kind) != rid
             stolen = wanted.get(rid, pid) != pid
             broken = rid in state.out_of_service
-            if replaced or stolen or broken:
+            if replaced or stolen or broken or pid in dropped:
                 out.append((pid, rid))
     return out
 
@@ -169,14 +171,15 @@ def _patient_order(allocation: Mapping[str, Any], priorities: Mapping[str, int] 
 
 def build_plan(state: Any, allocation: Mapping[str, Mapping[str, Any]],
                knowledge: Iterable[tuple] | None = None, progress: Iterable[tuple] = (),
-               priorities: Mapping[str, int] | None = None) -> PlanningResult:
-    """Planifie sans modifier `state`."""
+               priorities: Mapping[str, int] | None = None,
+               reopened: Iterable[str] = ()) -> PlanningResult:
+    """Planifie sans modifier `state`. `reopened` : voir `obsolete_assignments`."""
     known = set(knowledge_from_allocation(allocation) if knowledge is None else knowledge)
     known |= {("NoBedRequired", p) for p, a in allocation.items() if not a.get("bed")}
     current = A.planning_fluents(state, known, progress)
     result = PlanningResult()
 
-    releases = obsolete_assignments(state, allocation)
+    releases = obsolete_assignments(state, allocation, reopened)
     order = _patient_order(allocation, priorities, known)
     releases.sort(key=lambda pr: order.index(pr[0]) if pr[0] in order else len(order))
     for pid, rid in releases:
