@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from typing import Any, Iterable, Mapping, NamedTuple
 
 # ---------------------------------------------------------------- paramètres du coût
-PRIORITY_WEIGHT: dict[int, float] = {3: 100.0, 2: 20.0, 1: 5.0}   # 3 = critique
+PRIORITY_WEIGHT: dict[int, float] = {3: 100.0, 2: 20.0, 1: 5.0, 0: 1.0}   # 3 critique, 2 élevée, 1 modérée, 0 standard
 SLOT_WEIGHT: dict[str, float] = {"bed": 1.0, "doctor": 1.0, "room": 0.5}
 ASSIGN_COST = 1.0                 # coût d'usage d'une ressource (efficacité)
 ALT_SPECIALTY_FACTOR = 0.25       # médecin d'une spécialité acceptable mais non principale
@@ -41,7 +41,7 @@ ICU, EMERGENCY = "ICU", "Emergency"
 # ---------------------------------------------------------------- données
 @dataclass(frozen=True)
 class Requirement:
-    """Exigences d'un patient, normalisées (priorité 3 = critique ... 1 = faible)."""
+    """Exigences d'un patient, normalisées (priorité 3 = critique, 2 = élevée, 1 = modérée, 0 = standard)."""
     pid: str
     priority: int
     icu: bool
@@ -102,7 +102,7 @@ class AllocState:
 
 
 # ---------------------------------------------------------------- normalisation
-_FR_PRIORITY = {1: 3, 2: 2, 3: 1, 4: 1}   # contrat n°5 : 1 = le plus urgent
+_FR_PRIORITY = {1: 3, 2: 2, 3: 1, 4: 0}   # contrat n°5 : 1 = le plus urgent
 
 
 def _yes(value: Any) -> bool:
@@ -115,11 +115,11 @@ def normalize_requirement(pid: str, raw: Mapping[str, Any]) -> Requirement:
     if "priority" in raw:
         priority = int(raw["priority"])
     elif "priorité" in raw:
-        priority = _FR_PRIORITY.get(int(raw["priorité"]), 1)
+        priority = _FR_PRIORITY.get(int(raw["priorité"]), 0)
     else:
         raise ValueError(f"{pid}: priorité absente des exigences")
     if priority not in PRIORITY_WEIGHT:
-        raise ValueError(f"{pid}: priorité {priority} invalide (attendu 1, 2 ou 3)")
+        raise ValueError(f"{pid}: priorité {priority} invalide (attendu 0, 1, 2 ou 3)")
 
     icu = _yes(raw.get("icu", raw.get("usi", False)))
     specialty = raw.get("specialty", raw.get("spécialité"))

@@ -1,4 +1,4 @@
-[INIT] ML = réel | DL = réel
+[INIT] ML = réel | DL = réel | Logique = réel | Recherche = réel | Planification = réel
 [AVERTISSEMENT] SIMULATION PÉDAGOGIQUE - aucun diagnostic ni usage médical réel
 [=====] SCÉNARIO (b) Les mesures de P1 se détériorent : le DL recalcule le risque et les besoins changent
 [CYCLE] Cycle de décision n°1 sur l'état v10
@@ -27,8 +27,8 @@
 [LOGIQUE] [JUGEMENT_REGLES_ML] P1 : règles=aucune conclusion de risque ; ML=Medium(0.937) ; indication ML seule ; absence de conclusion des règles ne signifie pas Low ; risque effectivement retenu=Medium. Score non validé comme probabilité médicale.
 [LOGIQUE] [JUGEMENT_REGLES_ML] P2 : règles=Medium ; ML=Low(0.9331) ; désaccord : ML sous le minimum des règles ; alerte des règles conservée, réévaluation recommandée ; risque effectivement retenu=Medium. Score non validé comme probabilité médicale.
 [LOGIQUE] [JUGEMENT_REGLES_ML] P3 : règles=aucune conclusion de risque ; ML=Low(0.9331) ; indication ML seule ; absence de conclusion des règles ne signifie pas Low ; risque effectivement retenu=aucune conclusion de risque (priorité de base). Score non validé comme probabilité médicale.
-[EXIGENCES] P1 : priorité standard, USI=non, spécialité=None, lit=Emergency, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=oui
+[EXIGENCES] P1 : priorité modérée, USI=non, spécialité=None, lit=Emergency, salle=oui
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [RECHERCHE] allocation A* = P1: doctor=D1, bed=E1, room=R1 ; P2: doctor=D2, bed=E2
 [RECHERCHE] Aucune allocation complète n'existe avec les ressources actuelles :
@@ -65,7 +65,7 @@
 [KB] nouvelles conclusions : HighRisk(P1), RequiresSpecialist(P1,Cardiology), RequiresUrgentEvaluation(P1), ResourceConflictMLDL(P1)
 [KB] conclusions devenues fausses : ModerateRisk(P1)
 [EXIGENCES] P1 : priorité élevée, USI=non, spécialité=Cardiology, lit=Emergency, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=non
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=non
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [REOUVERTURE] P1 : exigences modifiées (1, False, None) -> (2, False, 'Cardiology')
 [STABLE] prises en charge conservées : P2
@@ -104,7 +104,7 @@
 [KB] nouvelles conclusions : CriticalRisk(P1), RequiresICU(P1), RequiresSpecialist(P1,Pulmonology)
 [KB] conclusions devenues fausses : aucune
 [EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=non
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=non
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [REOUVERTURE] P1 : exigences modifiées (2, False, 'Cardiology') -> (3, True, 'Cardiology') ; un lit USI est disponible
 [STABLE] prises en charge conservées : P2

@@ -13,7 +13,7 @@ nouveau cycle. Aucun composant ne décide seul.
 | Besoin | `agent.Agent` | `DynamicAgent` |
 |---|---|---|
 | Patients réévalués | en attente seulement | tous, y compris ceux déjà pris en charge |
-| Moteur par défaut | stubs logique, recherche, plan | KB réelle, A*, planificateur STRIPS |
+| Moteur par défaut | KB réelle, A*, planificateur STRIPS (stubs seulement en repli) | KB réelle, A*, planificateur STRIPS |
 | Spécialité retenue | première trouvée dans un ensemble (ordre non garanti) | préséance fixe de `export_search_requirements` |
 | Préconditions | non vérifiées à l'exécution | vérifiées avant chaque action, plan validé avant exécution |
 | Après un changement | libère les prises en charge non terminées | répare ; la libération fait partie du plan |
@@ -57,7 +57,7 @@ E1, E2, ICU1 ; R1).
 | Pont ML/DL | conflit High / Critical ; le DL prime → `CriticalRisk(P1)` |
 | Logique | `RequiresICU(P1)`, `RequiresSpecialist(P1,Cardiology)`, `RequiresUrgentEvaluation(P1)` |
 | Résolution | `RequiresICU(P1)` prouvé en 2 étapes (clause vide), à partir des faits de base et des conclusions du pont |
-| Recherche | UCS et A* : coût 15,04 ; 14 états explorés contre 8 |
+| Recherche | UCS et A* : coût 9,04 ; 11 états explorés contre 8 |
 | Planification | 11 actions, 5 étapes parallèles, plan validé |
 | Changement | après 2 actions : arrivée de P4 et panne d'ICU1 |
 | Adaptation | 9 actions abandonnées, nouveau plan de 13 actions validé et exécuté |
@@ -65,7 +65,7 @@ E1, E2, ICU1 ; R1).
 Les scores diffèrent des valeurs illustratives du sujet (0,87 et 0,91) : ce sont les sorties
 réelles des modèles des Membres 3 et 4. Ils ne sont pas des probabilités cliniques.
 
-La valeur 15,04 diffère du coût 10,01 du chapitre Bloc 4 : ici les exigences viennent de la
+La valeur 9,04 diffère du coût 10,01 du chapitre Bloc 4 : ici les exigences viennent de la
 KB réelle, qui demande en plus une salle d'examen.
 
 ## 4. Les trois scénarios dynamiques

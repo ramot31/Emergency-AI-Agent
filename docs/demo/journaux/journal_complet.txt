@@ -1,4 +1,4 @@
-[INIT] ML = réel | DL = réel
+[INIT] ML = réel | DL = réel | Logique = réel | Recherche = réel | Planification = réel
 [AVERTISSEMENT] SIMULATION PÉDAGOGIQUE - aucun diagnostic ni usage médical réel
 [=====] 1. Données saisies (P1, P2, P3) et faits symboliques
 [SAISIE] P1 : âge=72, FC=132, PAS=84, SpO2=87, T=39.0, FR=26, symptômes=ChestPain,ShortnessOfBreath, 5 mesure(s)
@@ -46,7 +46,7 @@
 [LOGIQUE] [JUGEMENT_REGLES_ML] P2 : règles=Medium ; ML=Low(0.9331) ; désaccord : ML sous le minimum des règles ; alerte des règles conservée, réévaluation recommandée ; risque effectivement retenu=Medium. Score non validé comme probabilité médicale.
 [LOGIQUE] [JUGEMENT_REGLES_ML] P3 : règles=aucune conclusion de risque ; ML=Low(0.9331) ; indication ML seule ; absence de conclusion des règles ne signifie pas Low ; risque effectivement retenu=aucune conclusion de risque (priorité de base). Score non validé comme probabilité médicale.
 [EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=oui
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1 ; P2: doctor=D2, bed=E1
 [RECHERCHE] Aucune allocation complète n'existe avec les ressources actuelles :
@@ -72,8 +72,8 @@
 [RESOLUTION]   Étape 1 [C86] : C85 + C68 sur (¬RequiresICU(P1) , RequiresICU(x_1_b68)) unif={x_1_b68/P1} => ¬CriticalRisk(P1)
 [RESOLUTION]   Étape 2 [C87] : C86 + C14 sur (¬CriticalRisk(P1) , CriticalRisk(P1)) unif={} => □
 [=====] 4. Recherche (qui reçoit quoi) : UCS contre A*
-[RECHERCHE] comparaison UCS : coût=15.04, états explorés=14
-[RECHERCHE] comparaison A* : coût=15.04, états explorés=8
+[RECHERCHE] comparaison UCS : coût=9.04, états explorés=11
+[RECHERCHE] comparaison A* : coût=9.04, états explorés=8
 [=====] 5. Début d'exécution du plan
 [EXEC] AssignDoctor(P1,D1)
 [EXEC] ReserveICUBed(P1,ICU1)
@@ -96,7 +96,7 @@
 [KB] nouvelles conclusions : CriticalRisk(P4), HighRisk(P4), ModerateRisk(P4), RequiresEmergencyBed(P4), RequiresICU(P4), RequiresSpecialist(P4,Cardiology), RequiresSpecialist(P4,General), RequiresSpecialist(P4,Neurology), RequiresUrgentEvaluation(P4)
 [KB] conclusions devenues fausses : aucune
 [EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=oui
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [EXIGENCES] P4 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
 [INVALIDATION] affectation P1 -> ICU1 caduque (hors service)

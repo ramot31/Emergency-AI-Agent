@@ -72,7 +72,7 @@ def test_rule_ml_trace_reports_actual_dl_conflict_resolution():
     kb.load_state_facts([("Patient", "P"), ("PatientWaiting", "P"),
                          ("ML_Risk", "P", "High", 0.76), ("DL_Risk", "P", "Low", 0.9)])
     _, trace = kb.recompute()
-    assert export_search_requirements(kb)["P"]["priority"] == 1
+    assert export_search_requirements(kb)["P"]["priority"] == 0  # aucun risque retenu -> priorité standard
     assert any("risque effectivement retenu=aucune conclusion" in line for line in trace)
 
 
@@ -91,7 +91,7 @@ def test_prediction_update_refreshes_judgment():
 def test_invalid_ml_is_ignored_by_bridge(level, score):
     kb, req, trace = evaluate([], level, score)
     assert not kb.contains(("HighRisk", "P"))
-    assert req["priority"] == 1
+    assert req["priority"] == 0  # aucun risque retenu -> priorité standard
     assert "BRIDGE_ML_INVALID" in trace
 
 
@@ -99,3 +99,13 @@ def test_chest_pain_combined_rule_still_applies_under_moderation():
     kb, req, trace = evaluate([("HasSymptom", "P", "ChestPain")], "High", 0.72)
     assert kb.contains(("RequiresUrgentEvaluation", "P"))
     assert "BRIDGE_ML_CHESTPAIN" in trace
+
+
+def test_moderate_risk_is_distinguished_from_standard_for_search():
+    """Le risque modéré dérivé par la KB doit rester visible pour la recherche."""
+    kb = KnowledgeBase()
+    kb.load_state_facts([("Patient", "P2"), ("PatientWaiting", "P2"), ("Fever", "P2"),
+                         ("Patient", "P3"), ("PatientWaiting", "P3")])
+    kb.recompute()
+    req = export_search_requirements(kb)
+    assert req["P2"]["priority"] == 1 and req["P3"]["priority"] == 0

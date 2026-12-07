@@ -35,7 +35,8 @@ allocation dans n! ordres ; (2) brisure de symétrie : parmi les ressources inte
 (même type de lit, même spécialité), seule la première libre est proposée.
 
 ## 3. Fonction de coût
-Poids de priorité `w` : critique = 100, élevée = 20, faible = 5.
+Poids de priorité `w` : critique = 100, élevée = 20, modérée = 5, standard = 1 (le risque modéré
+dérivé par la KB, par exemple `ModerateRisk(P2)` pour une fièvre, reste ainsi distinct d'un patient stable).
 
 | Décision | Coût |
 |---|---|
@@ -48,7 +49,7 @@ Poids de priorité `w` : critique = 100, élevée = 20, faible = 5.
 | Départage FIFO | + 0,01 × ancienneté sur chaque pénalité |
 
 Justification par rapport aux objectifs (`objectifs.md`) : le coût d'attente pondéré
-modélise « réduire l'attente pondérée par la gravité » ; l'écart des poids (100 ≫ 20 ≫ 5)
+modélise « réduire l'attente pondérée par la gravité » ; l'écart des poids (100 ≫ 20 ≫ 5 > 1)
 garantit qu'un patient moins grave ne passe jamais avant un plus grave (servir le
 critique fait toujours baisser le coût) ; les pénalités USI/spécialiste modélisent
 « ne pas gaspiller une ressource rare » ; tous les coûts sont > 0, donc UCS est optimal.

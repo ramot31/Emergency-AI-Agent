@@ -1,4 +1,4 @@
-[INIT] ML = réel | DL = réel
+[INIT] ML = réel | DL = réel | Logique = réel | Recherche = réel | Planification = réel
 [AVERTISSEMENT] SIMULATION PÉDAGOGIQUE - aucun diagnostic ni usage médical réel
 [=====] SCÉNARIO (c) Un médecin devient indisponible, puis revient
 [CYCLE] Cycle de décision n°1 sur l'état v10
@@ -41,7 +41,7 @@
 [LOGIQUE] [JUGEMENT_REGLES_ML] P2 : règles=Medium ; ML=Low(0.9331) ; désaccord : ML sous le minimum des règles ; alerte des règles conservée, réévaluation recommandée ; risque effectivement retenu=Medium. Score non validé comme probabilité médicale.
 [LOGIQUE] [JUGEMENT_REGLES_ML] P3 : règles=aucune conclusion de risque ; ML=Low(0.9331) ; indication ML seule ; absence de conclusion des règles ne signifie pas Low ; risque effectivement retenu=aucune conclusion de risque (priorité de base). Score non validé comme probabilité médicale.
 [EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=oui
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1 ; P2: doctor=D2, bed=E1
 [RECHERCHE] Aucune allocation complète n'existe avec les ressources actuelles :
@@ -74,7 +74,7 @@
 [KB] nouvelles conclusions : aucune
 [KB] conclusions devenues fausses : aucune
 [EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=oui
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [INVALIDATION] affectation P1 -> D1 caduque (hors service)
 [RECHERCHE] allocation A* = P1: doctor=D2, bed=ICU1, room=R1
@@ -113,7 +113,7 @@
 [KB] nouvelles conclusions : aucune
 [KB] conclusions devenues fausses : aucune
 [EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
-[EXIGENCES] P2 : priorité standard, USI=non, spécialité=General, lit=Emergency, salle=oui
+[EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
 [REOUVERTURE] P1 : un spécialiste Cardiology est disponible
 [RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1 ; P2: doctor=D2, bed=E1

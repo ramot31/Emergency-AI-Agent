@@ -37,7 +37,7 @@ EVENT_ALIASES = {"icu_unavailable": "resource_unavailable",
                  "doctor_unavailable": "resource_unavailable",
                  "bed_unavailable": "resource_unavailable"}
 
-LABELS = {3: "critique", 2: "élevée", 1: "standard"}
+LABELS = {3: "critique", 2: "élevée", 1: "modérée", 0: "standard"}
 
 
 def _sorted_facts(facts) -> list[str]:
@@ -50,7 +50,7 @@ def _signature(req: Mapping[str, Any]) -> tuple:
 
 
 class DynamicAgent(Agent):
-    def __init__(self, state, ml=None, dl=None, searcher=search_allocation, echo: bool = True):
+    def __init__(self, state, ml=None, dl=None, searcher=None, echo: bool = True):
         self.echo = echo
         self.journal = []
         super().__init__(state, ml=ml, dl=dl, searcher=searcher)

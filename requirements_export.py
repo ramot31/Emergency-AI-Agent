@@ -7,7 +7,7 @@ Expose :
 - `export_requirements(kb)` : format exact du contrat n°5 (`priorité` 1..4,
   `usi`: "oui"/"non", `spécialité`, `type_lit`, `salle_examen`, etc.) ;
 - `export_search_requirements(kb)` : adaptateur compatible avec `stubs.search_allocation`
-  et `agent.py` (`priority` 3..1, `icu` bool, `specialty` str|None) ;
+  et `agent.py` (`priority` 3 critique, 2 élevée, 1 modérée, 0 standard ; `icu` bool, `specialty` str|None) ;
 - `reason` : réexporté depuis `kb.py` pour remplacer `stubs.reason`.
 """
 from __future__ import annotations
@@ -90,7 +90,8 @@ def search_requirements_from_facts(all_facts: set[tuple[Any, ...]] | Any,
     for pid in patient_ids:
         icu = ("RequiresICU", pid) in all_facts
         specs = _ordered_specialties(all_facts, pid)
-        prio = 3 if ("CriticalRisk", pid) in all_facts else 2 if ("HighRisk", pid) in all_facts else 1
+        prio = (3 if ("CriticalRisk", pid) in all_facts else 2 if ("HighRisk", pid) in all_facts
+                else 1 if ("ModerateRisk", pid) in all_facts else 0)
         bed_type = "ICU" if icu else ("Emergency" if ("RequiresEmergencyBed", pid) in all_facts else None)
         out[pid] = {
             "priority": prio,
