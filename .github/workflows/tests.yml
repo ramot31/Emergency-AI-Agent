@@ -1,0 +1,46 @@
+# Intégration continue : les tests et la démonstration de bout en bout sont lancés
+# à chaque push et avant chaque fusion (pull request vers main).
+name: Tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            ml/requirements-ml.txt
+
+      - name: Installer les dépendances (PyTorch CPU, plus léger)
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+
+      - name: Tests unitaires et d'intégration
+        run: python -m pytest -q
+
+      - name: Démonstration de bout en bout (4 scénarios)
+        run: python demo_final.py --silencieux
+
+      - name: Agent complet sur des événements saisis
+        run: >
+          python lancer_agent.py scenarios/scenario_complet.json
+          -e scenarios/event_nouveau_patient_critique.json
+          -e scenarios/event_icu_indisponible.json --silencieux

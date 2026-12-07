@@ -2,6 +2,9 @@
 Démo environnement : `python main_demo.py scenarios/scenario_complet.json scenarios/event_icu_indisponible.json`
 Démo agent complet : `python demo_agent.py`
 Tests : `python -m pytest -q`  (ou `python test_env.py`)
+Intégration continue : `.github/workflows/tests.yml` (GitHub Actions, Ubuntu, Python 3.12, PyTorch CPU) lance les
+tests, la démo `demo_final.py` et `lancer_agent.py` à chaque push et à chaque pull request vers `main`. Pour imposer
+« tests verts avant fusion » : Settings > Branches > règle sur `main` > exiger le statut `tests`.
 
 ### Saisir une situation et lancer l'agent complet
 - `python cli_saisie.py` : formulaire en ligne de commande. Il propose quatre événements : nouveau patient (avec mesures
