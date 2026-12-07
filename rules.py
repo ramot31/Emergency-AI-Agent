@@ -283,6 +283,13 @@ def build_default_rules() -> list[Rule]:
             description="Aucun risque dérivé -> priorité standard 4",
             absent=(("ModerateRisk", X), ("HighRisk", X), ("CriticalRisk", X)),
         ),
+        # --- 9. Équipements ---
+        Rule(
+            "R29",
+            (("MonitoringRequired", X),),
+            ("RequiresEquipment", X, "Monitor"),
+            description="Surveillance continue requise -> moniteur requis",
+        ),
     ]
 
 

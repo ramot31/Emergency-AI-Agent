@@ -6,8 +6,8 @@
 [SAISIE] P3 : âge=30, FC=80, PAS=118, SpO2=98, T=36.8, FR=16, symptômes=AbdominalPain, 1 mesure(s)
 [FAITS] faits symboliques de P1 : Patient(P1) ; Age(P1,72) ; HeartRate(P1,132) ; OxygenSaturation(P1,87) ; Temperature(P1,39.0) ; RespiratoryRate(P1,26) ; LowBloodPressure(P1) ; LowOxygen(P1) ; Tachycardia(P1) ; Fever(P1) ; HasSymptom(P1,ChestPain) ; HasSymptom(P1,ShortnessOfBreath) ; PatientWaiting(P1)
 [=====] 2. ML/DL -> KB -> logique -> recherche -> plan
-[CYCLE] Cycle de décision n°1 sur l'état v10
-[ETAT] [v10] 3 patients en attente | médecins dispo: ['D1', 'D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: ['ICU1']
+[CYCLE] Cycle de décision n°1 sur l'état v11
+[ETAT] [v11] 3 patients en attente | médecins dispo: ['D1', 'D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,High,0.99)
 [DL] DL_Risk(P1,Critical,1.00)
 [ML] ML_Risk(P2,Low,0.93)
@@ -36,26 +36,27 @@
 [LOGIQUE] [R20] ModerateRisk(P2) ^ Fever(P2) -> RequiresSpecialist(P2,General) {x/P2}
 [LOGIQUE] [R22] HighRisk(P1) -> RequiresEmergencyBed(P1) {x/P1}
 [LOGIQUE] [R23] ModerateRisk(P2) -> RequiresEmergencyBed(P2) {x/P2}
+[LOGIQUE] [R29] MonitoringRequired(P1) -> RequiresEquipment(P1,Monitor) {x/P1}
 [LOGIQUE] [R27] ModerateRisk(P2) -> Priority(P2,3) {x/P2} (¬HighRisk(P2) ^ ¬CriticalRisk(P2) : négation par l'échec)
 [LOGIQUE] [R28] Patient(P3) -> Priority(P3,4) {x/P3} (¬ModerateRisk(P3) ^ ¬HighRisk(P3) ^ ¬CriticalRisk(P3) : négation par l'échec)
 [LOGIQUE] [JUGEMENT_REGLES_ML] P1 : règles=Critical ; ML=High(0.9948) ; désaccord : ML sous le minimum des règles ; alerte des règles conservée, réévaluation recommandée ; risque effectivement retenu=Critical. Score non validé comme probabilité médicale.
 [LOGIQUE] [JUGEMENT_REGLES_ML] P2 : règles=Medium ; ML=Low(0.9331) ; désaccord : ML sous le minimum des règles ; alerte des règles conservée, réévaluation recommandée ; risque effectivement retenu=Medium. Score non validé comme probabilité médicale.
 [LOGIQUE] [JUGEMENT_REGLES_ML] P3 : règles=aucune conclusion de risque ; ML=Low(0.9331) ; indication ML seule ; absence de conclusion des règles ne signifie pas Low ; risque effectivement retenu=aucune conclusion de risque (priorité de base). Score non validé comme probabilité médicale.
-[EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
+[EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui, équipement=Monitor
 [EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
-[RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1 ; P2: doctor=D2, bed=E1
+[RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1, equipment=M1 ; P2: doctor=D2, bed=E1
 [RECHERCHE] Aucune allocation complète n'existe avec les ressources actuelles :
 [RECHERCHE] - P2 : salle d'examen occupée -> examen différé
 [RECHERCHE] - P3 : aucun médecin libre -> mis en attente du prochain médecin
 [RECHERCHE] - P3 : salle d'examen occupée -> examen différé
-[PLAN] AssignDoctor(P1,D1) -> ReserveICUBed(P1,ICU1) -> AssignRoom(P1,R1) -> UrgentEvaluation(P1) -> TransferPatient(P1,ICU1) -> StartMonitoring(P1) -> ReEvaluate(P1) -> AssignDoctor(P2,D2) -> ReserveBed(P2,E1) -> TransferPatient(P2,E1) -> StartMonitoring(P2)
-[PARALLELE] étape 1 : AssignDoctor(P1,D1) || ReserveICUBed(P1,ICU1) || AssignRoom(P1,R1) || AssignDoctor(P2,D2) || ReserveBed(P2,E1)
+[PLAN] AssignDoctor(P1,D1) -> ReserveICUBed(P1,ICU1) -> AssignRoom(P1,R1) -> AssignEquipment(P1,M1) -> UrgentEvaluation(P1) -> TransferPatient(P1,ICU1) -> StartMonitoring(P1) -> ReEvaluate(P1) -> AssignDoctor(P2,D2) -> ReserveBed(P2,E1) -> TransferPatient(P2,E1) -> StartMonitoring(P2)
+[PARALLELE] étape 1 : AssignDoctor(P1,D1) || ReserveICUBed(P1,ICU1) || AssignRoom(P1,R1) || AssignEquipment(P1,M1) || AssignDoctor(P2,D2) || ReserveBed(P2,E1)
 [PARALLELE] étape 2 : UrgentEvaluation(P1) || TransferPatient(P2,E1)
 [PARALLELE] étape 3 : TransferPatient(P1,ICU1) || StartMonitoring(P2)
 [PARALLELE] étape 4 : StartMonitoring(P1)
 [PARALLELE] étape 5 : ReEvaluate(P1)
-[VALIDATION] plan VALIDE : 11 actions rejouées, préconditions toutes vraies
+[VALIDATION] plan VALIDE : 12 actions rejouées, préconditions toutes vraies
 [=====] 3. Explication et preuve formelle de RequiresICU(P1)
 [PREUVE] pourquoi RequiresICU(P1) ?
 [PREUVE] fait de base (ml) : ML_Risk(P1,High,0.9948)
@@ -65,11 +66,11 @@
 [RESOLUTION] Requête : RequiresICU(P1)?
 [RESOLUTION] Résultat : PROUVÉ (clause vide □ atteinte) (Clause vide atteinte en 2 étape(s))
 [RESOLUTION] Chemin minimal de réfutation (2) :
-[RESOLUTION]   Étape 1 [C83] : C82 + C68 sur (¬RequiresICU(P1) , RequiresICU(x_1_b68)) unif={x_1_b68/P1} => ¬CriticalRisk(P1)
-[RESOLUTION]   Étape 2 [C84] : C83 + C14 sur (¬CriticalRisk(P1) , CriticalRisk(P1)) unif={} => □
+[RESOLUTION]   Étape 1 [C87] : C86 + C71 sur (¬RequiresICU(P1) , RequiresICU(x_1_b71)) unif={x_1_b71/P1} => ¬CriticalRisk(P1)
+[RESOLUTION]   Étape 2 [C88] : C87 + C15 sur (¬CriticalRisk(P1) , CriticalRisk(P1)) unif={} => □
 [=====] 4. Recherche (qui reçoit quoi) : UCS contre A*
-[RECHERCHE] comparaison UCS : coût=9.04, états explorés=11
-[RECHERCHE] comparaison A* : coût=9.04, états explorés=8
+[RECHERCHE] comparaison UCS : coût=10.04, états explorés=12
+[RECHERCHE] comparaison A* : coût=10.04, états explorés=9
 [=====] 5. Début d'exécution du plan
 [EXEC] AssignDoctor(P1,D1)
 [EXEC] ReserveICUBed(P1,ICU1)
@@ -77,10 +78,10 @@
 [EVENEMENT] {'type': 'new_patient', 'patient': {'id': 'P4', 'age': 65, 'heart_rate': 140, 'systolic_bp': 80, 'spo2': 85, 'temperature': 38.5, 'resp_rate': 30, 'symptoms': ['ChestPain', 'Confusion'], 'history': [{'hr': 110, 'bp': 105, 'spo2': 94}, {'hr': 125, 'bp': 92, 'spo2': 90}, {'hr': 140, 'bp': 80, 'spo2': 85}]}}
 [EVENEMENT] {'type': 'resource_unavailable', 'id': 'ICU1'}
 [KB] retirés / invalidés par l'événement : Available(ICU1)
-[CHANGEMENT] Plan obsolète (construit sur v12, état actuel v14) -> 9 action(s) restante(s) abandonnée(s)
+[CHANGEMENT] Plan obsolète (construit sur v13, état actuel v15) -> 10 action(s) restante(s) abandonnée(s)
 [INVALIDATION] TransferPatient(P1,ICU1) : préconditions fausses : InService(ICU1)
-[CYCLE] Cycle de décision n°2 sur l'état v14
-[ETAT] [v14] 3 patients en attente | médecins dispo: ['D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: []
+[CYCLE] Cycle de décision n°2 sur l'état v15
+[ETAT] [v15] 3 patients en attente | médecins dispo: ['D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: []
 [ML] ML_Risk(P1,High,0.99)
 [DL] DL_Risk(P1,Critical,1.00)
 [ML] ML_Risk(P2,Low,0.93)
@@ -91,32 +92,34 @@
 [DL] DL_Risk(P4,Critical,0.99)
 [KB] nouvelles conclusions : CriticalRisk(P4), HighRisk(P4), ModerateRisk(P4), RequiresEmergencyBed(P4), RequiresICU(P4), RequiresSpecialist(P4,Cardiology), RequiresSpecialist(P4,General), RequiresSpecialist(P4,Neurology), RequiresUrgentEvaluation(P4)
 [KB] conclusions devenues fausses : aucune
-[EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
+[EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui, équipement=Monitor
 [EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=oui
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
-[EXIGENCES] P4 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
+[EXIGENCES] P4 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui, équipement=Monitor
 [INVALIDATION] affectation P1 -> ICU1 caduque (hors service)
-[RECHERCHE] allocation A* = P1: doctor=D1, bed=E1, room=R1 ; P4: doctor=D2, bed=E2
+[RECHERCHE] allocation A* = P1: doctor=D1, bed=E1, room=R1, equipment=M1 ; P4: doctor=D2, bed=E2
 [RECHERCHE] Aucune allocation complète n'existe avec les ressources actuelles :
 [RECHERCHE] - P1 : aucun lit USI libre -> placé en lit d'urgence (dégradé) ou à rediriger vers une autre USI
 [RECHERCHE] - P4 : aucun lit USI libre -> placé en lit d'urgence (dégradé) ou à rediriger vers une autre USI
 [RECHERCHE] - P4 : spécialiste Cardiology indisponible -> médecin d'une autre spécialité affecté
 [RECHERCHE] - P4 : salle d'examen occupée -> examen différé
+[RECHERCHE] - P4 : aucun équipement Monitor libre -> surveillance sans cet équipement, à compléter dès qu'il se libère
 [RECHERCHE] - P2 : aucun lit libre -> mis en attente / à rediriger
 [RECHERCHE] - P2 : aucun médecin libre -> mis en attente du prochain médecin
 [RECHERCHE] - P2 : salle d'examen occupée -> examen différé
 [RECHERCHE] - P3 : aucun médecin libre -> mis en attente du prochain médecin
 [RECHERCHE] - P3 : salle d'examen occupée -> examen différé
-[PLAN] ReleaseResource(P1,ICU1) -> ReserveBed(P1,E1) -> AssignRoom(P1,R1) -> UrgentEvaluation(P1) -> TransferPatient(P1,E1) -> StartMonitoring(P1) -> ReEvaluate(P1) -> AssignDoctor(P4,D2) -> ReserveBed(P4,E2) -> UrgentEvaluation(P4) -> TransferPatient(P4,E2) -> StartMonitoring(P4) -> ReEvaluate(P4)
+[PLAN] ReleaseResource(P1,ICU1) -> ReserveBed(P1,E1) -> AssignRoom(P1,R1) -> AssignEquipment(P1,M1) -> UrgentEvaluation(P1) -> TransferPatient(P1,E1) -> StartMonitoring(P1) -> ReEvaluate(P1) -> AssignDoctor(P4,D2) -> ReserveBed(P4,E2) -> UrgentEvaluation(P4) -> TransferPatient(P4,E2) -> StartMonitoring(P4) -> ReEvaluate(P4)
 [PARALLELE] étape 1 : ReleaseResource(P1,ICU1) || UrgentEvaluation(P1) || AssignDoctor(P4,D2) || ReserveBed(P4,E2)
-[PARALLELE] étape 2 : ReserveBed(P1,E1) || AssignRoom(P1,R1) || UrgentEvaluation(P4)
+[PARALLELE] étape 2 : ReserveBed(P1,E1) || AssignRoom(P1,R1) || AssignEquipment(P1,M1) || UrgentEvaluation(P4)
 [PARALLELE] étape 3 : TransferPatient(P1,E1) || TransferPatient(P4,E2)
 [PARALLELE] étape 4 : StartMonitoring(P1) || StartMonitoring(P4)
 [PARALLELE] étape 5 : ReEvaluate(P1) || ReEvaluate(P4)
-[VALIDATION] plan VALIDE : 13 actions rejouées, préconditions toutes vraies
+[VALIDATION] plan VALIDE : 14 actions rejouées, préconditions toutes vraies
 [EXEC] ReleaseResource(P1,ICU1)
 [EXEC] ReserveBed(P1,E1)
 [EXEC] AssignRoom(P1,R1)
+[EXEC] AssignEquipment(P1,M1)
 [EXEC] UrgentEvaluation(P1)
 [EXEC] TransferPatient(P1,E1)
 [EXEC] StartMonitoring(P1)
@@ -131,7 +134,7 @@
 [REEVALUATION] P4 : ML=Critical(0.99), DL=Critical(0.99)
 [=====] 6. Bilan après adaptation
 [BILAN] 2 cycle(s), 1 replanification(s)
-[BILAN] P1 : pris en charge (bed=E1, doctor=D1, room=R1)
+[BILAN] P1 : pris en charge (bed=E1, doctor=D1, equipment=M1, room=R1)
 [BILAN] P2 : en attente (aucune ressource)
 [BILAN] P3 : en attente (aucune ressource)
 [BILAN] P4 : pris en charge (bed=E2, doctor=D2)

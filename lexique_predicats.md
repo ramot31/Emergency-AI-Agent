@@ -10,11 +10,12 @@
 | LowOxygen(p) / Tachycardia(p) / Fever(p) | 1 | indicateurs discrétisés |
 | HasSymptom(p,s) | 2 | symptôme (ChestPain, ShortnessOfBreath...) |
 | PatientWaiting(p) / UnderTreatment(p) | 1 | statut |
-| Doctor(d) / Nurse(n) / Bed(b) / Room(r) | 1 | type de ressource |
+| Doctor(d) / Nurse(n) / Bed(b) / Room(r) / Equipment(m) | 1 | type de ressource |
 | Specialty(d,s) | 2 | spécialité du médecin |
 | Type(b,t) | 2 | type de lit : Emergency ou ICU |
+| EquipmentType(m,k) | 2 | type d'équipement (ex. Monitor) |
 | Available(r) | 1 | ressource disponible (absent = indisponible) |
-| DoctorAssigned(p,d) / BedAssigned(p,b) / RoomAssigned(p,r) | 2 | affectations |
+| DoctorAssigned(p,d) / BedAssigned(p,b) / RoomAssigned(p,r) / EquipmentAssigned(p,m) | 2 | affectations |
 
 ## Faits produits par l'apprentissage (Membres 3 et 4)
 | Prédicat | Arité | Signification |
@@ -53,6 +54,7 @@
 | `RequiresSpecialist(p,s)` | 2 | Spécialité médicale requise (`Cardiology`, `Pulmonology`, `General`, `InfectiousDisease`, `Gastroenterology`, `Neurology`) | dérivé (Membre 2) | `("RequiresSpecialist", "P1", "Cardiology")` |
 | `Priority(p,niveau)` | 2 | Niveau de priorité dérivé : `1` (Critique/Imméd.), `2` (Élevé/Urgent), `3` (Modéré), `4` (Faible/Standard). Un seul niveau par patient (R26–R28 en négation par l'échec) | dérivé (Membre 2) | `("Priority", "P1", 1)` |
 | `MonitoringRequired(p)` | 1 | Surveillance continue recommandée | dérivé (Membre 2) | `("MonitoringRequired", "P1")` |
+| `RequiresEquipment(p,k)` | 2 | Équipement requis (R29 : `MonitoringRequired(p) -> RequiresEquipment(p,Monitor)`) | dérivé (Membre 2) | `("RequiresEquipment", "P1", "Monitor")` |
 | `ResourceConflictMLDL(p)` | 1 | Divergence détectée entre `ML_Risk` et `DL_Risk` résolue par le pont ML/DL | dérivé (Membre 2) | `("ResourceConflictMLDL", "P1")` |
 
 ### Rappel des prédicats environnement utilisés en prémisses (Membre 1)

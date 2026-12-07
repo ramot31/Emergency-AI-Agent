@@ -62,7 +62,7 @@ class Room:
 @dataclass
 class Equipment:
     id: str
-    kind: str
+    kind: str                        # ex. "Monitor" (moniteur de surveillance)
     available: bool = True
 
 
@@ -72,7 +72,7 @@ class State:
     def __init__(self):
         self.patients, self.doctors, self.nurses = {}, {}, {}
         self.beds, self.rooms, self.equipment = {}, {}, {}
-        self.assignments = {}        # patient_id -> {"doctor": id, "bed": id, "room": id}
+        self.assignments = {}        # patient_id -> {"doctor": id, "bed": id, "room": id, "equipment": id}
         self.version = 0
         self.out_of_service = set()   # ressources en panne (ne doivent pas être libérées)
         self.log = []                # historique des événements (pour la démo)
@@ -106,9 +106,9 @@ class State:
         (self.out_of_service.discard if value else self.out_of_service.add)(rid)
         self._touch(f"{rid} {'disponible' if value else 'indisponible'}")
 
-    def assign(self, pid, doctor=None, bed=None, room=None):
+    def assign(self, pid, doctor=None, bed=None, room=None, equipment=None):
         a = self.assignments.setdefault(pid, {})
-        for key, rid in (("doctor", doctor), ("bed", bed), ("room", room)):
+        for key, rid in (("doctor", doctor), ("bed", bed), ("room", room), ("equipment", equipment)):
             if rid:
                 if not self._resource(rid).available:
                     raise ValueError(f"{rid} n'est pas disponible")

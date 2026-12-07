@@ -57,16 +57,16 @@ E1, E2, ICU1 ; R1).
 | Pont ML/DL | conflit High / Critical ; le DL prime → `CriticalRisk(P1)` |
 | Logique | `RequiresICU(P1)`, `RequiresSpecialist(P1,Cardiology)`, `RequiresUrgentEvaluation(P1)` |
 | Résolution | `RequiresICU(P1)` prouvé en 2 étapes (clause vide), à partir des faits de base et des conclusions du pont |
-| Recherche | UCS et A* : coût 9,04 ; 11 états explorés contre 8 |
-| Planification | 11 actions, 5 étapes parallèles, plan validé |
+| Recherche | UCS et A* : coût 10,04 ; 12 états explorés contre 9 (P1 reçoit aussi le moniteur M1) |
+| Planification | 12 actions, 5 étapes parallèles, plan validé |
 | Changement | après 2 actions : arrivée de P4 et panne d'ICU1 |
-| Adaptation | 9 actions abandonnées, nouveau plan de 13 actions validé et exécuté |
+| Adaptation | 10 actions abandonnées, nouveau plan de 14 actions validé et exécuté |
 
 Les scores diffèrent des valeurs illustratives du sujet (0,87 et 0,91) : ce sont les sorties
 réelles des modèles des Membres 3 et 4. Ils ne sont pas des probabilités cliniques.
 
-La valeur 9,04 diffère du coût 10,01 du chapitre Bloc 4 : ici les exigences viennent de la
-KB réelle, qui demande en plus une salle d'examen.
+La valeur 10,04 diffère du coût 10,01 du chapitre Bloc 4 : ici les exigences viennent de la
+KB réelle, qui demande en plus une salle d'examen et un moniteur (R29).
 
 ## 4. Les trois scénarios dynamiques
 Scripts : `scenarios/dyn_*.json` (état initial, nombre d'actions exécutées avant chaque
@@ -110,9 +110,9 @@ est couverte par `test_higher_priority_patient_preempts_a_stable_lower_priority_
 
 | Scénario | Cycles | Replanifications | Actions exécutées | Actions abandonnées | Plans validés |
 |---|---|---|---|---|---|
-| (a) | 2 | 1 | 15 | 9 | 2 / 2 |
-| (b) | 3 | 2 | 18 | 0 (plans terminés) | 3 / 3 |
-| (c) | 3 | 2 | 18 | 8 puis 0 | 3 / 3 |
+| (a) | 2 | 1 | 16 | 10 | 2 / 2 |
+| (b) | 3 | 2 | 19 | 0 (plans terminés) | 3 / 3 |
+| (c) | 3 | 2 | 19 | 9 puis 0 | 3 / 3 |
 
 Sur la machine de test, le parcours des quatre scénarios prend environ 25 s au premier
 lancement, dont environ 20 s pour le premier scénario (essentiellement le chargement des
@@ -121,10 +121,12 @@ bibliothèques et des modèles). Les scénarios suivants prennent moins d'une se
 **Reproductibilité** : les journaux de (a), (b) et (c) sont identiques dans deux processus
 lancés avec des graines de hachage différentes (test automatique).
 
-**Robustesse** : la panne d'ICU1 est injectée après 0, 1, … 11 actions du plan initial ;
-dans les 12 cas, P1 finit surveillé en lit d'urgence et les invariants sont respectés. Sont
+**Robustesse** : la panne d'ICU1 est injectée après 0, 1, … 12 actions du plan initial ;
+dans les 13 cas, P1 finit surveillé en lit d'urgence et les invariants sont respectés. Sont
 aussi testés : perte des deux médecins puis retour de l'un, réparation de l'USI, événement
-sans effet, patient de priorité égale (pas de préemption).
+sans effet, patient de priorité égale (pas de préemption), et la panne du moniteur M1 à
+chacune des 13 positions du plan (P1 reste surveillé sans moniteur, puis le récupère dès
+qu'il est réparé).
 
 ## 6. Limites du comportement dynamique
 - Les événements sont scriptés ; l'agent ne surveille pas de flux en temps réel. Ceux

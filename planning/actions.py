@@ -9,8 +9,9 @@ est faux. Il n'y a pas de précondition négative : on utilise des fluents posit
 (`Available`, `InService`, `ReadyForTransfer`).
 
 Les actions du sujet : AssignDoctor, ReserveICUBed, UrgentEvaluation, TransferPatient,
-StartMonitoring, ReEvaluate, ReleaseResource. Deux actions complètent la sortie du
-Bloc 4 : ReserveBed (lit d'urgence) et AssignRoom (salle d'examen).
+StartMonitoring, ReEvaluate, ReleaseResource. Trois actions complètent la sortie du
+Bloc 4 : ReserveBed (lit d'urgence), AssignRoom (salle d'examen) et AssignEquipment
+(équipement, ex. moniteur ; avant StartMonitoring, car elle exige PatientWaiting).
 """
 from __future__ import annotations
 
@@ -22,7 +23,8 @@ from facts import fact_str, state_to_facts
 Fluent = tuple
 Fluents = frozenset
 
-ASSIGNED_PREDICATE = {"doctor": "DoctorAssigned", "bed": "BedAssigned", "room": "RoomAssigned"}
+ASSIGNED_PREDICATE = {"doctor": "DoctorAssigned", "bed": "BedAssigned", "room": "RoomAssigned",
+                      "equipment": "EquipmentAssigned"}
 
 # Conclusions de la KB (Bloc 2) utilisées comme préconditions
 KNOWLEDGE_PREDICATES = ("CriticalRisk", "HighRisk", "RequiresICU", "RequiresUrgentEvaluation",
@@ -123,6 +125,15 @@ def assign_room(p: str, r: str) -> Action:
         delete=_fs(("Available", r)))
 
 
+def assign_equipment(p: str, m: str) -> Action:
+    """Équipement (ex. moniteur) : il doit être en service et libre."""
+    return Action(
+        "AssignEquipment", (p, m),
+        preconditions=_fs(("PatientWaiting", p), ("Equipment", m), ("Available", m), ("InService", m)),
+        add=_fs(("EquipmentAssigned", p, m), ("NotAvailable", m)),
+        delete=_fs(("Available", m)))
+
+
 def urgent_evaluation(p: str) -> Action:
     return Action(
         "UrgentEvaluation", (p,),
@@ -211,7 +222,7 @@ def planning_fluents(state: Any, knowledge: Iterable[Fluent] = (),
     base |= {f for f in knowledge if f and f[0] in KNOWLEDGE_PREDICATES}
     base |= progress
 
-    resources = {**state.doctors, **state.beds, **state.rooms}
+    resources = {**state.doctors, **state.beds, **state.rooms, **state.equipment}
     for rid, res in resources.items():
         if rid not in state.out_of_service:
             base.add(("InService", rid))
@@ -243,6 +254,7 @@ def ground(step: tuple[str, ...], state: Any, knowledge: Iterable[Fluent] = ()) 
     name, args = step[0], tuple(step[1:])
     simple = {"AssignDoctor": assign_doctor, "ReserveICUBed": reserve_icu_bed,
               "ReserveBed": reserve_bed, "AssignRoom": assign_room,
+              "AssignEquipment": assign_equipment,
               "UrgentEvaluation": urgent_evaluation, "TransferPatient": transfer_patient,
               "ReEvaluate": re_evaluate}
     if name in simple:
@@ -255,7 +267,8 @@ def ground(step: tuple[str, ...], state: Any, knowledge: Iterable[Fluent] = ()) 
     if name == "ReleaseResource":
         pid, rid = args
         urgent = ("RequiresUrgentEvaluation", pid) in set(knowledge)
-        for kind, coll in (("doctor", state.doctors), ("bed", state.beds), ("room", state.rooms)):
+        for kind, coll in (("doctor", state.doctors), ("bed", state.beds), ("room", state.rooms),
+                           ("equipment", state.equipment)):
             if rid in coll:
                 return release_resource(
                     pid, rid, kind, getattr(coll[rid], "type", None),
@@ -275,6 +288,8 @@ def apply_to_environment(action: Action, state: Any) -> None:
         state.assign(action.patient, bed=action.args[1])
     elif name == "AssignRoom":
         state.assign(action.patient, room=action.args[1])
+    elif name == "AssignEquipment":
+        state.assign(action.patient, equipment=action.args[1])
     elif name == "ReleaseResource":
         release_one(state, *action.args)
     elif name == "StartMonitoring":

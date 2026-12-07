@@ -119,10 +119,16 @@ class DynamicAgent(Agent):
         self.requirements = {p: self.requirements[p] for p in self.state.patients}
         for pid, req in self.requirements.items():
             if ("MonitoringActive", pid) in self.progress:     # garde la salle qu'il a
-                req["exam_room"] = "room" in self.state.assignments.get(pid, {})
+                held = self.state.assignments.get(pid, {})
+                req["exam_room"] = "room" in held
+                kind = req.get("equipment")                     # idem pour l'équipement,
+                if kind and "equipment" not in held and not self._free_equipment(kind):
+                    # sauf s'il s'en libère un
+                    req["equipment"] = None
             self.log("EXIGENCES", f"{pid} : priorité {LABELS[req['priority']]}, "
                      f"USI={'oui' if req['icu'] else 'non'}, spécialité={req['specialty']}, "
-                     f"lit={req['bed_type']}, salle={'oui' if req['exam_room'] else 'non'}")
+                     f"lit={req['bed_type']}, salle={'oui' if req['exam_room'] else 'non'}"
+                     + (f", équipement={req['equipment']}" if req.get("equipment") else ""))
 
     # ------------------------------------------------------------------ diagnostic
     def reasons_to_revise(self, pid: str) -> list[str]:
@@ -136,6 +142,11 @@ class DynamicAgent(Agent):
             reasons.append(f"médecin {held.get('doctor', '')} indisponible")
         if req["bed_type"] and ("bed" not in held or held["bed"] in down):
             reasons.append(f"lit {held.get('bed', '')} indisponible")
+        if held.get("equipment") in down:
+            reasons.append(f"équipement {held['equipment']} indisponible")
+        kind = req.get("equipment")
+        if kind and "equipment" not in held and self._free_equipment(kind):
+            reasons.append(f"un équipement {kind} est disponible")
         before = self.planned_signature.get(pid)
         if before and before != _signature(req):
             reasons.append(f"exigences modifiées {before} -> {_signature(req)}")
@@ -147,6 +158,10 @@ class DynamicAgent(Agent):
                 and self.state.available("doctor", specialty=req["specialty"])):
             reasons.append(f"un spécialiste {req['specialty']} est disponible")
         return reasons
+
+    def _free_equipment(self, kind: str) -> list:
+        """Équipements libres du type demandé (`State.available` réserve déjà le mot `kind`)."""
+        return [e for e in self.state.available("equipment") if e.kind == kind]
 
     def _reopen(self, pid: str, reasons: list[str]) -> None:
         """Annule l'avancement devenu caduc (les ressources sont traitées par le plan)."""
@@ -224,7 +239,8 @@ class DynamicAgent(Agent):
         """Entre ressources interchangeables (même coût), garder celle déjà détenue."""
         classes = {"doctor": lambda r: self.state.doctors[r].specialty,
                    "bed": lambda r: self.state.beds[r].type,
-                   "room": lambda r: None}
+                   "room": lambda r: None,
+                   "equipment": lambda r: self.state.equipment[r].kind}
         for pid, held in self.state.assignments.items():
             for kind, old in held.items():
                 new = alloc.get(pid, {}).get(kind)
@@ -274,7 +290,7 @@ class DynamicAgent(Agent):
 
     def _format_allocation(self) -> str:
         return " ; ".join(
-            f"{pid}: " + ", ".join(f"{k}={a[k]}" for k in ("doctor", "bed", "room") if a[k])
+            f"{pid}: " + ", ".join(f"{k}={a[k]}" for k in ("doctor", "bed", "room", "equipment") if a.get(k))
             for pid, a in self.allocation.items())
 
     # ------------------------------------------------------------------ exécution

@@ -144,7 +144,8 @@ def test_scenario_c_doctor_lost_then_back(runs):
     first = actions.index("ReleaseResource(P1,D1)")
     assert actions[first + 1] == "AssignDoctor(P1,D2)"
     assert "ReleaseResource(P1,D2)" in actions[first + 1:]
-    assert agent.state.assignments["P1"] == {"doctor": "D1", "bed": "ICU1", "room": "R1"}
+    assert agent.state.assignments["P1"] == {"doctor": "D1", "bed": "ICU1", "room": "R1",
+                                             "equipment": "M1"}
     assert agent.state.assignments["P2"]["doctor"] == "D2"
 
 
@@ -190,7 +191,8 @@ def test_equal_priority_does_not_preempt():
           "temperature": 38.5, "resp_rate": 30, "symptoms": ["ChestPain"]}
     agent.handle_event({"type": "new_patient", "patient": p4})
     agent.run_plan()
-    assert agent.state.assignments["P1"] == {"doctor": "D1", "bed": "ICU1", "room": "R1"}
+    assert agent.state.assignments["P1"] == {"doctor": "D1", "bed": "ICU1", "room": "R1",
+                                             "equipment": "M1"}
 
 
 def test_total_doctor_shortage_does_not_crash_and_recovers():
@@ -228,7 +230,7 @@ def test_icu_repaired_is_given_back_to_the_critical_patient():
     assert agent.state.assignments["P1"]["bed"] == "ICU1"
 
 
-@pytest.mark.parametrize("cut", range(0, 12))
+@pytest.mark.parametrize("cut", range(0, 13))
 def test_icu_failure_at_any_step_of_the_plan(cut):
     """Quel que soit le moment de la panne, l'agent reste cohérent."""
     agent = new_agent()
@@ -239,6 +241,20 @@ def test_icu_failure_at_any_step_of_the_plan(cut):
         assert not invariant_errors(agent.state) or agent.plan_is_obsolete()
     assert not invariant_errors(agent.state)
     assert agent.state.assignments["P1"]["bed"] in ("E1", "E2")
+    assert ("MonitoringActive", "P1") in agent.progress
+
+
+@pytest.mark.parametrize("cut", range(0, 13))
+def test_monitor_failure_at_any_step_of_the_plan(cut):
+    """Panne du moniteur à n'importe quel moment : P1 est surveillé sans lui, état cohérent."""
+    agent = new_agent()
+    agent.cycle()
+    agent.execute(cut)
+    agent.handle_event({"type": "resource_unavailable", "id": "M1"})
+    while agent.execute_next():
+        assert not invariant_errors(agent.state) or agent.plan_is_obsolete()
+    assert not invariant_errors(agent.state)
+    assert "equipment" not in agent.state.assignments["P1"]
     assert ("MonitoringActive", "P1") in agent.progress
 
 

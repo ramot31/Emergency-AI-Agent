@@ -18,10 +18,10 @@ Formats d'exigences acceptés : celui de `agent.py`, celui de
 ## 2. Formulation (search/search_problem.py)
 | Élément | Définition |
 |---|---|
-| Créneau | une exigence à décider : lit (si `bed_type`), médecin, salle (si `exam_room`). Ordre fixe : patients par priorité décroissante puis arrivée ; lit, médecin, salle |
+| Créneau | une exigence à décider : lit (si `bed_type`), médecin, salle (si `exam_room`), équipement (si `equipment`, ex. moniteur). Ordre fixe : patients par priorité décroissante puis arrivée ; lit, médecin, salle, équipement |
 | État | (indice du prochain créneau, ressources utilisées, actions déjà choisies) ; ressources restantes = libres − utilisées |
 | État initial | aucun créneau décidé, aucune ressource utilisée |
-| Actions | `ReserveICU(P,ICU1)`, `AssignBed(P,E1)`, `AssignDoctor(P,D1)`, `AssignRoom(P,R1)`, `Wait(P,kind)` (attente / redirection) |
+| Actions | `ReserveICU(P,ICU1)`, `AssignBed(P,E1)`, `AssignDoctor(P,D1)`, `AssignRoom(P,R1)`, `AssignEquipment(P,M1)` (seul un équipement du type requis convient), `Wait(P,kind)` (attente / redirection) |
 | Transition | la ressource est marquée utilisée, on passe au créneau suivant |
 | Test de but | tous les créneaux ont reçu une décision |
 | Clé d'état | (créneau, ressources utilisées) : le coût futur n'en dépend que, d'où la détection des doublons |
@@ -41,7 +41,7 @@ dérivé par la KB, par exemple `ModerateRisk(P2)` pour une fièvre, reste ainsi
 | Décision | Coût |
 |---|---|
 | Affectation idéale | 1 (usage d'une ressource → efficacité) |
-| `Wait` (exigence non satisfaite) | w × poids du créneau (lit 1, médecin 1, salle 0,5) |
+| `Wait` (exigence non satisfaite) | w × poids du créneau (lit 1, médecin 1, salle 0,5, équipement 0,5) |
 | Patient USI placé en lit d'urgence | 1 + 0,5 × w |
 | Médecin d'une spécialité acceptable / hors spécialité | 1 + 0,25 × w / 1 + 0,5 × w |
 | Lit USI donné à un patient sans besoin USI | 1 + 15 |

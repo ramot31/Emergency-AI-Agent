@@ -3,6 +3,7 @@
   "nurses": [{"id": "N1"}],
   "beds": [{"id": "E1", "type": "Emergency"}, {"id": "E2", "type": "Emergency"}, {"id": "ICU1", "type": "ICU"}],
   "rooms": [{"id": "R1"}],
+  "equipment": [{"id": "M1", "kind": "Monitor"}],
   "patients": [
     {"id": "P1", "age": 72, "heart_rate": 132, "systolic_bp": 84, "spo2": 87, "temperature": 39.0, "resp_rate": 26,
      "symptoms": ["ChestPain", "ShortnessOfBreath"],

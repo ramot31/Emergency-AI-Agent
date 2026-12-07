@@ -71,6 +71,8 @@ def patient_goal(pid: str, entry: Mapping[str, Any], knowledge: Iterable[tuple])
         goal |= {("BedAssigned", pid, entry["bed"]), ("InBed", pid, entry["bed"])}
     if entry.get("room"):
         goal.add(("RoomAssigned", pid, entry["room"]))
+    if entry.get("equipment"):
+        goal.add(("EquipmentAssigned", pid, entry["equipment"]))
     if ("RequiresUrgentEvaluation", pid) in set(knowledge):
         goal |= {("UrgentEvaluationDone", pid), ("ReEvaluated", pid)}
     return frozenset(goal)
@@ -85,6 +87,8 @@ def candidate_actions(pid: str, entry: Mapping[str, Any], state: Any) -> list[A.
         out.append(A.reserve_icu_bed(pid, bed) if is_icu else A.reserve_bed(pid, bed))
     if entry.get("room"):
         out.append(A.assign_room(pid, entry["room"]))
+    if entry.get("equipment"):
+        out.append(A.assign_equipment(pid, entry["equipment"]))
     out.append(A.urgent_evaluation(pid))
     if bed:
         out += [A.transfer_patient(pid, bed), A.start_monitoring(pid)]
@@ -138,7 +142,7 @@ def obsolete_assignments(state: Any, allocation: Mapping[str, Mapping[str, Any]]
                          ) -> list[tuple[str, str]]:
     """Affectations actuelles à libérer avant d'atteindre l'allocation."""
     wanted = {rid: pid for pid, a in allocation.items()
-              for rid in (a.get("doctor"), a.get("bed"), a.get("room")) if rid}
+              for rid in (a.get("doctor"), a.get("bed"), a.get("room"), a.get("equipment")) if rid}
     out: list[tuple[str, str]] = []
     for pid, held in state.assignments.items():
         for kind, rid in held.items():

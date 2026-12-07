@@ -6,13 +6,15 @@ Formulation
 -----------
 - Exigences : pour chaque patient, ce que le raisonnement logique (Membre 2) a dérivé
   (priorité, besoin USI, spécialité, type de lit, salle d'examen).
-- "Créneaux" (slots) : chaque exigence devient un créneau à décider : lit, médecin, salle.
+- "Créneaux" (slots) : chaque exigence devient un créneau à décider : lit, médecin, salle,
+  équipement (ex. moniteur requis par `RequiresEquipment(P,Monitor)`).
   Les créneaux sont rangés dans un ordre fixe (patients par priorité décroissante puis
-  ordre d'arrivée ; pour un patient : lit, médecin, salle). Cet ordre évite d'explorer
+  ordre d'arrivée ; pour un patient : lit, médecin, salle, équipement). Cet ordre évite d'explorer
   les mêmes affectations dans des ordres différents.
 - État : (indice du prochain créneau, ressources déjà utilisées, affectations partielles).
   Les ressources restantes = ressources disponibles - ressources utilisées.
 - Actions : ReserveICU(P,ICU1), AssignBed(P,E1), AssignDoctor(P,D1), AssignRoom(P,R1),
+  AssignEquipment(P,M1),
   ou Wait(P,kind) quand le créneau reste non satisfait (attente / redirection).
 - Transition : la ressource choisie est marquée utilisée, on passe au créneau suivant.
 - But : tous les créneaux ont reçu une décision.
@@ -25,7 +27,7 @@ from typing import Any, Iterable, Mapping, NamedTuple
 
 # ---------------------------------------------------------------- paramètres du coût
 PRIORITY_WEIGHT: dict[int, float] = {3: 100.0, 2: 20.0, 1: 5.0, 0: 1.0}   # 3 critique, 2 élevée, 1 modérée, 0 standard
-SLOT_WEIGHT: dict[str, float] = {"bed": 1.0, "doctor": 1.0, "room": 0.5}
+SLOT_WEIGHT: dict[str, float] = {"bed": 1.0, "doctor": 1.0, "room": 0.5, "equipment": 0.5}
 ASSIGN_COST = 1.0                 # coût d'usage d'une ressource (efficacité)
 ALT_SPECIALTY_FACTOR = 0.25       # médecin d'une spécialité acceptable mais non principale
 WRONG_SPECIALTY_FACTOR = 0.5      # médecin hors des spécialités requises
@@ -49,6 +51,7 @@ class Requirement:
     specialties: tuple[str, ...]
     bed_type: str | None          # "ICU" | "Emergency" | None (pas de lit requis)
     exam_room: bool
+    equipment: str | None = None  # type d'équipement requis (ex. "Monitor") ou None
 
     @property
     def weight(self) -> float:
@@ -57,7 +60,8 @@ class Requirement:
 
 @dataclass(frozen=True)
 class Resource:
-    """Ressource disponible : kind = bed | doctor | room ; attr = type de lit ou spécialité."""
+    """Ressource disponible : kind = bed | doctor | room | equipment ;
+    attr = type de lit, spécialité ou type d'équipement."""
     rid: str
     kind: str
     attr: str | None = None
@@ -77,7 +81,7 @@ class Slot:
 
 
 class Action(NamedTuple):
-    name: str                     # ReserveICU | AssignBed | AssignDoctor | AssignRoom | Wait
+    name: str                     # ReserveICU | AssignBed | AssignDoctor | AssignRoom | AssignEquipment | Wait
     pid: str
     resource: str | None          # None pour Wait
     cost: float
@@ -131,7 +135,9 @@ def normalize_requirement(pid: str, raw: Mapping[str, Any]) -> Requirement:
     if icu:
         bed_type = ICU
     exam_room = _yes(raw.get("exam_room", raw.get("salle_examen", False)))
-    return Requirement(str(pid), priority, icu, specialty, tuple(specs), bed_type, exam_room)
+    equipment = raw.get("equipment", raw.get("équipement")) or None
+    return Requirement(str(pid), priority, icu, specialty, tuple(specs), bed_type, exam_room,
+                       equipment)
 
 
 def normalize_requirements(requirements: Mapping[str, Mapping[str, Any]]) -> list[Requirement]:
@@ -143,7 +149,8 @@ def resources_from_state(state: Any) -> tuple[Resource, ...]:
     doctors = [Resource(d.id, "doctor", d.specialty) for d in state.available("doctor")]
     beds = [Resource(b.id, "bed", b.type) for b in state.available("bed")]
     rooms = [Resource(r.id, "room", None) for r in state.available("room")]
-    return tuple(doctors + beds + rooms)
+    equipment = [Resource(e.id, "equipment", e.kind) for e in state.available("equipment")]
+    return tuple(doctors + beds + rooms + equipment)
 
 
 # ---------------------------------------------------------------- problème
@@ -168,6 +175,8 @@ class AllocationProblem:
             yield Slot(req, "doctor", rank)
             if req.exam_room:
                 yield Slot(req, "room", rank)
+            if req.equipment:
+                yield Slot(req, "equipment", rank)
 
     # -- formulation
     def initial_state(self) -> AllocState:
@@ -206,6 +215,8 @@ class AllocationProblem:
         for res in free:
             if res.kind != slot.kind or res.symmetry_class in seen:
                 continue
+            if slot.kind == "equipment" and res.attr != slot.req.equipment:
+                continue                          # seul le type d'équipement requis convient
             seen.add(res.symmetry_class)
             out.append(self.step_action(slot, res))
         return out
@@ -214,6 +225,8 @@ class AllocationProblem:
         req, pid = slot.req, slot.req.pid
         if slot.kind == "room":
             return Action("AssignRoom", pid, res.rid, ASSIGN_COST)
+        if slot.kind == "equipment":
+            return Action("AssignEquipment", pid, res.rid, ASSIGN_COST)
         if slot.kind == "doctor":
             return self._doctor_action(slot, res)
         if res.attr == ICU:

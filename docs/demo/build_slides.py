@@ -134,7 +134,7 @@ def build(output=HERE / "diaporama.pptx"):
     ], "Décomposition par patient : pas d'explosion des entrelacements, pas d'optimum global garanti.")
 
     capture(deck, "Exemple P1, P2, P3 : allocation, plan et validation", "03_plan_initial.png",
-            "11 actions, 5 étapes parallèles. Validateur : rejeu sur une copie de l'état, "
+            "12 actions, 5 étapes parallèles. Validateur : rejeu sur une copie de l'état, "
             "précondition par précondition.",
             "Le validateur ne fait pas confiance au planificateur.")
 
@@ -163,7 +163,7 @@ def build(output=HERE / "diaporama.pptx"):
             "ML High, DL Critical : le DL prime ; la KB dérive RequiresICU(P1).",
             "Scores réels des modèles, différents des valeurs illustratives du sujet.")
     capture(deck, "Scénario (a) : P4 arrive et l'USI tombe en panne", "04_changement_usi.png",
-            "InService(ICU1) devient faux : 9 actions abandonnées, nouveau plan pour P1 et P4.",
+            "InService(ICU1) devient faux : 10 actions abandonnées, nouveau plan pour P1 et P4.",
             "P1 et P4 en lit d'urgence : placement dégradé annoncé.")
     capture(deck, "Scénario (b) : P1 se détériore", "05_deterioration_p1.png",
             "DL Medium → High → Critical : les besoins changent, P1 passe de E1 à ICU1.",
@@ -174,12 +174,12 @@ def build(output=HERE / "diaporama.pptx"):
 
     table(deck, "Résultats d'adaptation", [
         ["Scénario", "Replanifications", "Actions exécutées", "Actions abandonnées", "Plans validés"],
-        ["(a) P4 + USI en panne", "1", "15", "9", "2 / 2"],
-        ["(b) Détérioration de P1", "2", "18", "0", "3 / 3"],
-        ["(c) Médecin indisponible", "2", "18", "8", "3 / 3"],
+        ["(a) P4 + USI en panne", "1", "16", "10", "2 / 2"],
+        ["(b) Détérioration de P1", "2", "19", "0", "3 / 3"],
+        ["(c) Médecin indisponible", "2", "19", "9", "3 / 3"],
     ], [3.9, 2.2, 2.2, 2.2, 1.8],
           "Chiffres issus des journaux de docs/demo/journaux.", 18,
-          "Tests : panne de l'USI après 0 à 11 actions, état cohérent dans les 12 cas ; "
+          "Tests : panne de l'USI ou du moniteur après 0 à 12 actions, état cohérent dans les 13 cas ; "
           "journaux de (a), (b), (c) identiques d'un processus à l'autre.")
 
     bullets(deck, "Limites et conclusion", [

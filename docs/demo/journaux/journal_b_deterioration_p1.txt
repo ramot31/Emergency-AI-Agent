@@ -1,8 +1,8 @@
 [INIT] ML = réel | DL = réel | Logique = réel | Recherche = réel | Planification = réel
 [AVERTISSEMENT] SIMULATION PÉDAGOGIQUE - aucun diagnostic ni usage médical réel
 [=====] SCÉNARIO (b) Les mesures de P1 se détériorent : le DL recalcule le risque et les besoins changent
-[CYCLE] Cycle de décision n°1 sur l'état v10
-[ETAT] [v10] 3 patients en attente | médecins dispo: ['D1', 'D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: ['ICU1']
+[CYCLE] Cycle de décision n°1 sur l'état v11
+[ETAT] [v11] 3 patients en attente | médecins dispo: ['D1', 'D2'] | lits urgence dispo: ['E1', 'E2'] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,Medium,0.94)
 [DL] DL_Risk(P1,Medium,0.95)
 [ML] ML_Risk(P2,Low,0.93)
@@ -51,9 +51,9 @@
 [EVENEMENT] {'type': 'new_measurement', 'patient': 'P1', 'hr': 112, 'bp': 105, 'spo2': 93}
 [DL] re-inférence P1 : Medium(0.95) -> High(0.93)
 [KB] retirés / invalidés par l'événement : HeartRate(P1,105), OxygenSaturation(P1,95)
-[CHANGEMENT] Plan obsolète (construit sur v15, état actuel v16) -> 0 action(s) restante(s) abandonnée(s)
-[CYCLE] Cycle de décision n°2 sur l'état v16
-[ETAT] [v16] 1 patients en attente | médecins dispo: [] | lits urgence dispo: [] | lits USI dispo: ['ICU1']
+[CHANGEMENT] Plan obsolète (construit sur v16, état actuel v17) -> 0 action(s) restante(s) abandonnée(s)
+[CYCLE] Cycle de décision n°2 sur l'état v17
+[ETAT] [v17] 1 patients en attente | médecins dispo: [] | lits urgence dispo: [] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,Medium,0.66)
 [DL] DL_Risk(P1,High,0.93)
 [ML] ML_Risk(P2,Low,0.93)
@@ -90,9 +90,9 @@
 [EVENEMENT] {'type': 'new_measurement', 'patient': 'P1', 'hr': 132, 'bp': 84, 'spo2': 87}
 [DL] re-inférence P1 : Critical(0.98) -> Critical(1.00)
 [KB] retirés / invalidés par l'événement : HeartRate(P1,125), OxygenSaturation(P1,89)
-[CHANGEMENT] Plan obsolète (construit sur v16, état actuel v19) -> 0 action(s) restante(s) abandonnée(s)
-[CYCLE] Cycle de décision n°3 sur l'état v19
-[ETAT] [v19] 1 patients en attente | médecins dispo: [] | lits urgence dispo: [] | lits USI dispo: ['ICU1']
+[CHANGEMENT] Plan obsolète (construit sur v17, état actuel v20) -> 0 action(s) restante(s) abandonnée(s)
+[CYCLE] Cycle de décision n°3 sur l'état v20
+[ETAT] [v20] 1 patients en attente | médecins dispo: [] | lits urgence dispo: [] | lits USI dispo: ['ICU1']
 [ML] ML_Risk(P1,High,0.99)
 [DL] DL_Risk(P1,Critical,1.00)
 [ML] ML_Risk(P2,Low,0.93)
@@ -101,30 +101,31 @@
 [DL] P3 : séquence trop courte, pas de DL_Risk
 [KB] nouvelles conclusions : CriticalRisk(P1), RequiresICU(P1), RequiresSpecialist(P1,Pulmonology)
 [KB] conclusions devenues fausses : aucune
-[EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui
+[EXIGENCES] P1 : priorité critique, USI=oui, spécialité=Cardiology, lit=ICU, salle=oui, équipement=Monitor
 [EXIGENCES] P2 : priorité modérée, USI=non, spécialité=General, lit=Emergency, salle=non
 [EXIGENCES] P3 : priorité standard, USI=non, spécialité=General, lit=None, salle=oui
-[REOUVERTURE] P1 : exigences modifiées (2, False, 'Cardiology') -> (3, True, 'Cardiology') ; un lit USI est disponible
+[REOUVERTURE] P1 : un équipement Monitor est disponible ; exigences modifiées (2, False, 'Cardiology') -> (3, True, 'Cardiology') ; un lit USI est disponible
 [STABLE] prises en charge conservées : P2
-[RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1
+[RECHERCHE] allocation A* = P1: doctor=D1, bed=ICU1, room=R1, equipment=M1
 [RECHERCHE] Aucune allocation complète n'existe avec les ressources actuelles :
 [RECHERCHE] - P3 : aucun médecin libre -> mis en attente du prochain médecin
 [RECHERCHE] - P3 : salle d'examen occupée -> examen différé
-[PLAN] ReleaseResource(P1,E1) -> ReserveICUBed(P1,ICU1) -> UrgentEvaluation(P1) -> TransferPatient(P1,ICU1) -> StartMonitoring(P1) -> ReEvaluate(P1)
+[PLAN] ReleaseResource(P1,E1) -> ReserveICUBed(P1,ICU1) -> AssignEquipment(P1,M1) -> UrgentEvaluation(P1) -> TransferPatient(P1,ICU1) -> StartMonitoring(P1) -> ReEvaluate(P1)
 [PARALLELE] étape 1 : ReleaseResource(P1,E1) || UrgentEvaluation(P1)
-[PARALLELE] étape 2 : ReserveICUBed(P1,ICU1)
+[PARALLELE] étape 2 : ReserveICUBed(P1,ICU1) || AssignEquipment(P1,M1)
 [PARALLELE] étape 3 : TransferPatient(P1,ICU1)
 [PARALLELE] étape 4 : StartMonitoring(P1)
 [PARALLELE] étape 5 : ReEvaluate(P1)
-[VALIDATION] plan VALIDE : 6 actions rejouées, préconditions toutes vraies
+[VALIDATION] plan VALIDE : 7 actions rejouées, préconditions toutes vraies
 [EXEC] ReleaseResource(P1,E1)
 [EXEC] ReserveICUBed(P1,ICU1)
+[EXEC] AssignEquipment(P1,M1)
 [EXEC] UrgentEvaluation(P1)
 [EXEC] TransferPatient(P1,ICU1)
 [EXEC] StartMonitoring(P1)
 [EXEC] ReEvaluate(P1)
 [REEVALUATION] P1 : ML=High(0.99), DL=Critical(1.00)
 [BILAN] 3 cycle(s), 2 replanification(s)
-[BILAN] P1 : pris en charge (bed=ICU1, doctor=D1, room=R1)
+[BILAN] P1 : pris en charge (bed=ICU1, doctor=D1, equipment=M1, room=R1)
 [BILAN] P2 : pris en charge (bed=E2, doctor=D2)
 [BILAN] P3 : en attente (aucune ressource)

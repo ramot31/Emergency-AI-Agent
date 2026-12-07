@@ -2,8 +2,8 @@
 
 Contrat (agent.py ligne 75) :
     alloc, unsat = search_allocation(state, requirements)
-    requirements : {pid: {"priority", "icu", "specialty", [bed_type, exam_room, specialties]}}
-    alloc        : {pid: {"doctor", "bed", "room", "icu", "urgent", "notes"}}   (contrat n°7)
+    requirements : {pid: {"priority", "icu", "specialty", [bed_type, exam_room, specialties, equipment]}}
+    alloc        : {pid: {"doctor", "bed", "room", "equipment", "icu", "urgent", "notes"}}   (contrat n°7)
     unsat        : [(pid, besoin non satisfait ou dégradé), ...]
 
 Avertissement : simulation pédagogique, sans aucun usage médical réel.
@@ -42,9 +42,10 @@ def solve(problem: AllocationProblem, algorithm: str = "astar") -> SearchResult:
 
 def assignments_by_patient(problem: AllocationProblem,
                            result: SearchResult) -> dict[str, dict[str, Any]]:
-    """{pid: {"bed": rid|None, "doctor": rid|None, "room": rid|None, "notes": [...]}}"""
+    """{pid: {"bed": rid|None, "doctor": rid|None, "room": rid|None, "equipment": rid|None,
+    "notes": [...]}}"""
     out: dict[str, dict[str, Any]] = {
-        r.pid: {"bed": None, "doctor": None, "room": None, "notes": []}
+        r.pid: {"bed": None, "doctor": None, "room": None, "equipment": None, "notes": []}
         for r in problem.requirements}
     for slot, action in zip(problem.slots, result.actions):
         entry = out[slot.req.pid]
@@ -69,6 +70,8 @@ def _unsatisfied(req: Any, entry: Mapping[str, Any], bed_types: Mapping[str, str
         missing.append(f"specialty:{req.specialty}")
     if req.exam_room and entry["room"] is None:
         missing.append("room")
+    if req.equipment and entry["equipment"] is None:
+        missing.append(f"equipment:{req.equipment}")
     return missing
 
 
@@ -91,6 +94,7 @@ def to_contract(problem: AllocationProblem,
             "doctor": entry["doctor"],
             "bed": entry["bed"],
             "room": entry["room"],
+            "equipment": entry["equipment"],
             "icu": bed_types.get(entry["bed"]) == ICU,
             "urgent": req.priority >= 2,
             "notes": list(entry["notes"]),
@@ -112,7 +116,10 @@ def explain(unsat: list[tuple[str, str]]) -> list[str]:
         return ["Allocation complète : toutes les exigences dérivées par la KB sont satisfaites."]
     lines = ["Aucune allocation complète n'existe avec les ressources actuelles :"]
     for pid, need in unsat:
-        if need.startswith("specialty:"):
+        if need.startswith("equipment:"):
+            lines.append(f"  - {pid} : aucun équipement {need.split(':', 1)[1]} libre "
+                         "-> surveillance sans cet équipement, à compléter dès qu'il se libère")
+        elif need.startswith("specialty:"):
             lines.append(f"  - {pid} : spécialiste {need.split(':', 1)[1]} indisponible "
                          "-> médecin d'une autre spécialité affecté")
         else:

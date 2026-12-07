@@ -38,12 +38,14 @@ l'exemple du sujet serait impossible : `ReserveICUBed` doit rester applicable ap
 | `ReserveICUBed(p,b)` | `CriticalRisk(p)`, `PatientWaiting(p)`, `Type(b,ICU)`, `Available(b)` | `PatientAssignedToICU(p)`, `BedAssigned(p,b)`, `NotAvailable(b)` | `Available(b)` |
 | `UrgentEvaluation(p)` | `RequiresUrgentEvaluation(p)`, `HasDoctor(p)` | `UrgentEvaluationDone(p)`, `ReadyForTransfer(p)` | – |
 | `TransferPatient(p,b)` | `PatientWaiting(p)`, `BedAssigned(p,b)`, `InService(b)`, `HasDoctor(p)`, `ReadyForTransfer(p)` | `InBed(p,b)`, `Transferred(p)`, `UnderTreatment(p)` | – |
+| `AssignEquipment(p,m)` | `PatientWaiting(p)`, `Equipment(m)`, `Available(m)`, `InService(m)` | `EquipmentAssigned(p,m)`, `NotAvailable(m)` | `Available(m)` |
 | `StartMonitoring(p)` | `Transferred(p)`, `HasDoctor(p)`, `ReadyForTransfer(p)` | `MonitoringActive(p)`, `UnderTreatment(p)` | `PatientWaiting(p)` |
 | `ReEvaluate(p)` | `MonitoringActive(p)` | `ReEvaluated(p)` | – |
 | `ReleaseResource(p,r)` | `…Assigned(p,r)`, `InService(r)` si la ressource n'est pas en panne | `Available(r)` (si en service), `PatientWaiting(p)` (médecin ou lit) | `…Assigned(p,r)` et les fluents d'avancement qui en dépendaient |
 
-Deux actions complètent la sortie du Bloc 4 : `ReserveBed(p,b)` (lit d'urgence, y compris
-en placement dégradé) et `AssignRoom(p,r)`. Une variante de `StartMonitoring` couvre le
+Trois actions complètent la sortie du Bloc 4 : `ReserveBed(p,b)` (lit d'urgence, y compris
+en placement dégradé), `AssignRoom(p,r)` et `AssignEquipment(p,m)` (moniteur ; comme elle
+exige `PatientWaiting(p)`, elle précède forcément `StartMonitoring(p)`). Une variante de `StartMonitoring` couvre le
 patient dont les exigences ne demandent aucun lit. Une ressource **en panne** libérée ne
 redevient jamais disponible.
 
@@ -90,21 +92,21 @@ surveillance sans médecin, but incomplet, action ou ressource inconnue.
   deux ordres ; l'indépendance deux à deux vient de la définition des dépendances).
 
 ## 6. Résultat sur l'exemple du sujet (P1, P2, P3)
-Allocation reçue : P1 → D1, ICU1, R1 ; P2 → D2, E1 ; P3 en attente (aucun médecin libre).
+Allocation reçue : P1 → D1, ICU1, R1, M1 ; P2 → D2, E1 ; P3 en attente (aucun médecin libre).
 
-`AssignDoctor(P1,D1) → ReserveICUBed(P1,ICU1) → AssignRoom(P1,R1) → UrgentEvaluation(P1) →
+`AssignDoctor(P1,D1) → ReserveICUBed(P1,ICU1) → AssignRoom(P1,R1) → AssignEquipment(P1,M1) → UrgentEvaluation(P1) →
 TransferPatient(P1,ICU1) → StartMonitoring(P1) → ReEvaluate(P1) → AssignDoctor(P2,D2) →
 ReserveBed(P2,E1) → TransferPatient(P2,E1) → StartMonitoring(P2)`
 
 | Étape parallèle | Actions |
 |---|---|
-| 1 | `AssignDoctor(P1,D1)`, `ReserveICUBed(P1,ICU1)`, `AssignRoom(P1,R1)`, `AssignDoctor(P2,D2)`, `ReserveBed(P2,E1)` |
+| 1 | `AssignDoctor(P1,D1)`, `ReserveICUBed(P1,ICU1)`, `AssignRoom(P1,R1)`, `AssignEquipment(P1,M1)`, `AssignDoctor(P2,D2)`, `ReserveBed(P2,E1)` |
 | 2 | `UrgentEvaluation(P1)`, `TransferPatient(P2,E1)` |
 | 3 | `TransferPatient(P1,ICU1)`, `StartMonitoring(P2)` |
 | 4 | `StartMonitoring(P1)` |
 | 5 | `ReEvaluate(P1)` |
 
-11 actions, 5 étapes si les actions indépendantes sont menées en parallèle, 11 états
+12 actions, 5 étapes si les actions indépendantes sont menées en parallèle, 12 états
 développés, moins de 1 ms de planification sur la machine de test (moyenne de 100 appels).
 Le plan est validé.
 

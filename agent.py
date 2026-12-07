@@ -114,6 +114,7 @@ class Agent:
         if name == "AssignDoctor": self.state.assign(pid, doctor=act[2])
         elif name in ("ReserveICUBed", "ReserveBed"): self.state.assign(pid, bed=act[2])
         elif name == "AssignRoom": self.state.assign(pid, room=act[2])
+        elif name == "AssignEquipment": self.state.assign(pid, equipment=act[2])
         elif name == "StartMonitoring": self.completed.add(pid)
         self.plan_version = self.state.version      # nos propres modifications ne rendent pas le plan obsolète
         self.log("EXEC", f"{name}({','.join(act[1:])})")

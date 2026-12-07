@@ -28,6 +28,9 @@ def state_to_facts(s: State):
     for r in s.rooms.values():
         facts.append(("Room", r.id))
         if r.available: facts.append(("Available", r.id))
+    for e in s.equipment.values():
+        facts += [("Equipment", e.id), ("EquipmentType", e.id, e.kind)]
+        if e.available: facts.append(("Available", e.id))
     for pid, a in s.assignments.items():
         facts += [(f"{k.capitalize()}Assigned", pid, rid) for k, rid in a.items()]
     return facts

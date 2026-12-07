@@ -2,8 +2,8 @@
 
 > Simulation pédagogique d'aide à la décision aux urgences, sans usage médical réel.
 
-- Faits de base : **51**
-- Faits dérivés : **24**
+- Faits de base : **54**
+- Faits dérivés : **25**
 
 ## Étapes d'inférence
 
@@ -25,15 +25,16 @@
 16. `[R24] PatientWaiting(P2) -> RequiresExamRoom(P2) {x/P2}`
 17. `[R24] PatientWaiting(P3) -> RequiresExamRoom(P3) {x/P3}`
 18. `[R25] CriticalRisk(P1) -> Priority(P1,1) {x/P1}`
-19. `--- Itération 2 (5 nouveaux faits) ---`
+19. `--- Itération 2 (6 nouveaux faits) ---`
 20. `[R17] HighRisk(P1) ^ HasSymptom(P1,ChestPain) -> RequiresSpecialist(P1,Cardiology) {x/P1}`
 21. `[R20] ModerateRisk(P1) ^ Fever(P1) -> RequiresSpecialist(P1,General) {x/P1}`
 22. `[R20] ModerateRisk(P2) ^ Fever(P2) -> RequiresSpecialist(P2,General) {x/P2}`
 23. `[R22] HighRisk(P1) -> RequiresEmergencyBed(P1) {x/P1}`
 24. `[R23] ModerateRisk(P2) -> RequiresEmergencyBed(P2) {x/P2}`
-25. `--- Strate 2 : négation par l'échec (2 nouveaux faits) ---`
-26. `[R27] ModerateRisk(P2) -> Priority(P2,3) {x/P2} (¬HighRisk(P2) ^ ¬CriticalRisk(P2) : négation par l'échec)`
-27. `[R28] Patient(P3) -> Priority(P3,4) {x/P3} (¬ModerateRisk(P3) ^ ¬HighRisk(P3) ^ ¬CriticalRisk(P3) : négation par l'échec)`
+25. `[R29] MonitoringRequired(P1) -> RequiresEquipment(P1,Monitor) {x/P1}`
+26. `--- Strate 2 : négation par l'échec (2 nouveaux faits) ---`
+27. `[R27] ModerateRisk(P2) -> Priority(P2,3) {x/P2} (¬HighRisk(P2) ^ ¬CriticalRisk(P2) : négation par l'échec)`
+28. `[R28] Patient(P3) -> Priority(P3,4) {x/P3} (¬ModerateRisk(P3) ^ ¬HighRisk(P3) ^ ¬CriticalRisk(P3) : négation par l'échec)`
 
 ## Commentaire pédagogique
 

@@ -45,6 +45,13 @@ def _ordered_specialties(all_facts: set[tuple[Any, ...]], pid: str) -> list[str]
     return sorted(specs, key=lambda s: (SPECIALTY_PRECEDENCE.get(s, 99), s))
 
 
+def _required_equipment(all_facts: set[tuple[Any, ...]], pid: str) -> str | None:
+    """Type d'équipement requis (`RequiresEquipment(p,type)`), ou None."""
+    kinds = sorted(str(f[2]) for f in all_facts
+                   if len(f) == 3 and f[0] == "RequiresEquipment" and f[1] == pid)
+    return kinds[0] if kinds else None
+
+
 def export_requirements(kb: KnowledgeBase, only_waiting: bool = True) -> dict[str, dict[str, Any]]:
     """Exporte les exigences dérivées par patient selon le contrat n°5 (M2 -> M5).
 
@@ -63,6 +70,7 @@ def export_requirements(kb: KnowledgeBase, only_waiting: bool = True) -> dict[st
         needs_urgent = ("RequiresUrgentEvaluation", pid) in all_facts
         specs = _ordered_specialties(all_facts, pid)
         bed_type = "ICU" if needs_icu else ("Emergency" if needs_ed_bed else None)
+        equipment = _required_equipment(all_facts, pid)
 
         out[pid] = {
             "priorité": prio_1_4,
@@ -72,6 +80,7 @@ def export_requirements(kb: KnowledgeBase, only_waiting: bool = True) -> dict[st
             "type_lit": bed_type,
             "salle_examen": "oui" if needs_exam else "non",
             "évaluation_urgente": "oui" if needs_urgent else "non",
+            "équipement": equipment,
         }
     return out
 
@@ -100,6 +109,7 @@ def search_requirements_from_facts(all_facts: set[tuple[Any, ...]] | Any,
             "specialties": specs,
             "bed_type": bed_type,
             "exam_room": ("RequiresExamRoom", pid) in all_facts,
+            "equipment": _required_equipment(all_facts, pid),
         }
     return out
 

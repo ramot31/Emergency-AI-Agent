@@ -12,7 +12,7 @@ Le Bloc 2 est structuré en six modules Python autonomes (sans bibliothèque de 
 |---|---|
 | [lexique_predicats.md](file:///c:/Users/USER/Desktop/tp%20AI/projet/lexique_predicats.md) | Référentiel partagé des prédicats, arités, sources et format exact `ML_Risk/3` / `DL_Risk/3` |
 | [unification.py](file:///c:/Users/USER/Desktop/tp%20AI/projet/unification.py) | Algorithme d'unification de Robinson avec *occurs check*, composition de substitutions et renommage |
-| [rules.py](file:///c:/Users/USER/Desktop/tp%20AI/projet/rules.py) | Base de 28 règles logiques (clauses de Horn avec variables) |
+| [rules.py](file:///c:/Users/USER/Desktop/tp%20AI/projet/rules.py) | Base de 29 règles logiques (clauses de Horn avec variables) |
 | [kb.py](file:///c:/Users/USER/Desktop/tp%20AI/projet/kb.py) | Base de connaissances (`KnowledgeBase`), maintien de cohérence (TMS), `update(event)` et `reason(facts)` |
 | [inference.py](file:///c:/Users/USER/Desktop/tp%20AI/projet/inference.py) | Chaînage avant jusqu'au point fixe (avec justifications) et chaînage arrière optionnel |
 | [resolution.py](file:///c:/Users/USER/Desktop/tp%20AI/projet/resolution.py) | Conversion FNC complète (FNN, standardisation, skolémisation) et résolution par réfutation (*Set of Support*) |
@@ -34,13 +34,14 @@ La KB sépare les **faits de base** (`base_facts`, étiquetés par source : `env
 
 ## 3. Base de règles logiques (`rules.py`)
 
-28 règles (`R01` à `R28`) couvrent :
+29 règles (`R01` à `R29`) couvrent :
 - **Discrétisation complémentaire** (paramètres non discrétisés par M1) : `R01` (`Age >= 65 -> Elderly`), `R02` (`RespiratoryRate > 22 -> Tachypnea`), `R03` (`OxygenSaturation < 90 -> SevereHypoxia`).
 - **Risque élevé (`HighRisk`)** : `R04` (`ChestPain ∧ LowBloodPressure`), `R05` (`LowOxygen ∧ Tachycardia`), `R06` (`Elderly ∧ Fever ∧ LowOxygen`), `R07` (`ShortnessOfBreath ∧ Tachypnea`), `R08` (`ChestPain ∧ HighBloodPressure`).
 - **Risque critique (`CriticalRisk`)** : `R09` (`LowBloodPressure ∧ SevereHypoxia`), `R10` (`ChestPain ∧ LowOxygen ∧ Elderly`), `R11` (`Confusion ∧ LowBloodPressure`), `R12` (`CriticalRisk -> HighRisk`).
 - **Risque modéré (`ModerateRisk`)** : `R13` (`Patient ∧ Fever`).
 - **Prise en charge & ressources** : `R14` (`HighRisk -> RequiresUrgentEvaluation`), `R15` (`CriticalRisk -> RequiresICU`), `R16` (`CriticalRisk -> MonitoringRequired`), `R22`/`R23` (`RequiresEmergencyBed`), `R24` (`PatientWaiting -> RequiresExamRoom`).
 - **Spécialistes requis** : `R17` (`Cardiology`), `R18` (`Pulmonology`), `R19`/`R20` (`General`), `R21` (`Neurology`).
+- **Équipements** : `R29` (`MonitoringRequired -> RequiresEquipment(x, Monitor)`) : un patient critique a besoin d'un moniteur, ressource rare transmise à la recherche comme créneau `equipment`.
 - **Priorités** : `R25`–`R28` (`Priority(x, 1..4)`). Chaque patient reçoit **une seule** priorité :
   `R26`–`R28` portent des prémisses négatives (`HighRisk(x) ∧ ¬CriticalRisk(x) → Priority(x,2)`,
   `ModerateRisk(x) ∧ ¬HighRisk(x) ∧ ¬CriticalRisk(x) → Priority(x,3)`,
