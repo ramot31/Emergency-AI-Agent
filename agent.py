@@ -1,6 +1,7 @@
 """Orchestrateur de l'agent (Bloc 1 + Bloc 6) : relie ML/DL, logique, recherche et planification."""
 from facts import state_to_facts, fact_str
 from interface import apply_event
+from requirements_export import search_requirements_from_facts
 import stubs as S
 
 
@@ -14,6 +15,21 @@ def _import_dl():
     return dl_predict
 
 
+def _import_reasoner():
+    from kb import reason                         # Membre 2 (KB + chaînage avant)
+    return reason
+
+
+def _import_searcher():
+    from search.allocation import search_allocation   # Membre 5 (A*)
+    return search_allocation
+
+
+def _import_planner():
+    from planning.planner import make_plan        # Membre 6 (planificateur STRIPS)
+    return make_plan
+
+
 def _load_real(name, importer, fallback):
     """Charge la fonction réelle d'un module. Si le module est inutilisable (torch ou
     scikit-learn absent...), on retombe sur le stub en le signalant clairement."""
@@ -25,19 +41,28 @@ def _load_real(name, importer, fallback):
 
 
 class Agent:
-    def __init__(self, state, ml=None, dl=None, reasoner=S.reason,
-                 searcher=S.search_allocation, planner=S.make_plan):
-        """ml / dl : fonctions injectables ; None = modules réels (ml/ et dl/), avec repli sur les stubs."""
+    def __init__(self, state, ml=None, dl=None, reasoner=None, searcher=None, planner=None):
+        """Chaque composant est injectable. None = module réel du membre concerné
+        (ml/, dl/, kb.py, search/, planning/), avec repli sur le stub s'il est inutilisable."""
         self.state = state
-        ml_src = dl_src = "injecté"
-        if ml is None: ml, ml_src = _load_real("ML", _import_ml, S.ml_predict)
-        if dl is None: dl, dl_src = _load_real("DL", _import_dl, S.dl_predict)
-        self.ml, self.dl = ml, dl
-        self.reasoner, self.searcher, self.planner = reasoner, searcher, planner
+        src = {}
+        modules = {"ML": (ml, _import_ml, S.ml_predict),
+                   "DL": (dl, _import_dl, S.dl_predict),
+                   "Logique": (reasoner, _import_reasoner, S.reason),
+                   "Recherche": (searcher, _import_searcher, S.search_allocation),
+                   "Planification": (planner, _import_planner, S.make_plan)}
+        loaded = {}
+        for name, (fn, importer, fallback) in modules.items():
+            if fn is None:
+                loaded[name], src[name] = _load_real(name, importer, fallback)
+            else:
+                loaded[name], src[name] = fn, "injecté"
+        self.ml, self.dl = loaded["ML"], loaded["DL"]
+        self.reasoner, self.searcher, self.planner = loaded["Logique"], loaded["Recherche"], loaded["Planification"]
         self.plan, self.plan_version, self.step = [], None, 0
         self.completed = set()          # patients dont le plan est entièrement exécuté
         self.journal = []
-        self.log("INIT", f"ML = {ml_src} | DL = {dl_src}")
+        self.log("INIT", " | ".join(f"{k} = {v}" for k, v in src.items()))
 
     def log(self, etape, msg):
         line = f"[{etape}] {msg}"
@@ -63,12 +88,8 @@ class Agent:
         for t in trace: self.log("LOGIQUE", t)
 
         # 3) Exigences pour la recherche
-        req = {}
-        for p in waiting:
-            icu = ("RequiresICU", p.id) in derived
-            spec = next((f[2] for f in derived if f[0] == "RequiresSpecialist" and f[1] == p.id), None)
-            prio = 3 if ("CriticalRisk", p.id) in derived else 2 if ("HighRisk", p.id) in derived else 1
-            req[p.id] = {"priority": prio, "icu": icu, "specialty": spec}
+        #    (export du Membre 2 : priorité, USI, spécialité, type de lit, salle d'examen)
+        req = search_requirements_from_facts(set(facts) | set(derived), [p.id for p in waiting])
         self.log("EXIGENCES", str(req))
 
         # 4) Recherche d'une allocation, 5) Planification
@@ -92,6 +113,7 @@ class Agent:
         name, pid = act[0], act[1]
         if name == "AssignDoctor": self.state.assign(pid, doctor=act[2])
         elif name in ("ReserveICUBed", "ReserveBed"): self.state.assign(pid, bed=act[2])
+        elif name == "AssignRoom": self.state.assign(pid, room=act[2])
         elif name == "StartMonitoring": self.completed.add(pid)
         self.plan_version = self.state.version      # nos propres modifications ne rendent pas le plan obsolète
         self.log("EXEC", f"{name}({','.join(act[1:])})")

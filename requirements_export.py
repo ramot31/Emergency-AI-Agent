@@ -78,9 +78,16 @@ def export_requirements(kb: KnowledgeBase, only_waiting: bool = True) -> dict[st
 
 def export_search_requirements(kb: KnowledgeBase, only_waiting: bool = True) -> dict[str, dict[str, Any]]:
     """Adaptateur au format attendu par `agent.py` / `stubs.search_allocation`."""
-    all_facts = kb.facts
+    return search_requirements_from_facts(kb.facts, _patient_ids(kb, only_waiting=only_waiting))
+
+
+def search_requirements_from_facts(all_facts: set[tuple[Any, ...]] | Any,
+                                   patient_ids: Any) -> dict[str, dict[str, Any]]:
+    """Même export que `export_search_requirements`, à partir d'un ensemble de faits
+    (faits de base + faits dérivés), tel que l'orchestrateur `agent.py` le reçoit."""
+    all_facts = set(all_facts)
     out: dict[str, dict[str, Any]] = {}
-    for pid in _patient_ids(kb, only_waiting=only_waiting):
+    for pid in patient_ids:
         icu = ("RequiresICU", pid) in all_facts
         specs = _ordered_specialties(all_facts, pid)
         prio = 3 if ("CriticalRisk", pid) in all_facts else 2 if ("HighRisk", pid) in all_facts else 1
@@ -96,7 +103,8 @@ def export_search_requirements(kb: KnowledgeBase, only_waiting: bool = True) -> 
     return out
 
 
-__all__ = ["export_requirements", "export_search_requirements", "reason"]
+__all__ = ["export_requirements", "export_search_requirements",
+           "search_requirements_from_facts", "reason"]
 
 
 def run_bloc2_demo() -> None:

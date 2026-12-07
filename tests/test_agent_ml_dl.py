@@ -73,3 +73,16 @@ def test_arrivee_patient_critique_p4():
     assert "ML_Risk(P4,Critical," in log and "DL_Risk(P4,Critical," in log
     assert ("ReserveICUBed", "P1", "ICU1") in a.plan      # un seul lit USI : P1, arrivé avant, le garde
     assert not any(act[0] == "ReserveICUBed" and act[1] == "P4" for act in a.plan)
+
+
+def test_logique_recherche_planification_reelles_par_defaut():
+    from kb import reason
+    from search.allocation import search_allocation
+    from planning.planner import make_plan
+    a = new_agent()
+    assert a.reasoner is reason
+    assert a.searcher is search_allocation
+    assert a.planner is make_plan
+    assert "Logique = réel | Recherche = réel | Planification = réel" in a.journal[0]
+    a.cycle()
+    assert ("ReserveICUBed", "P1", "ICU1") in a.plan

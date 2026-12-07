@@ -4,7 +4,9 @@ Démo agent complet : `python demo_agent.py`
 Tests : `python -m pytest -q`  (ou `python test_env.py`)
 Saisie d'un patient : `python cli_saisie.py`
 Fichiers : environment.py (état), facts.py (faits), interface.py (JSON/événements), agent.py (orchestrateur),
-stubs.py (modules factices à remplacer par les vrais modules des Membres 2 à 6).
+stubs.py (modules factices, utilisés seulement en repli si un vrai module est inutilisable).
+Par défaut, `Agent` branche les vrais modules : ML (`ml/`), DL (`dl/`), logique (`kb.py`),
+recherche A* (`search/`) et planification (`planning/`) ; la ligne `[INIT]` du journal l'indique.
 
 
 ## Planification et dynamique (Blocs 5 et 6, Membre 6)
